@@ -9,8 +9,14 @@
 <p align="center">
   <a href="https://renato0503.github.io/navegador-indigena/"><strong>Página de Download</strong></a> ·
   <a href="https://github.com/renato0503/navegador-indigena/releases"><strong>Releases</strong></a> ·
-  <a href="media-kit/README.md"><strong>Media Kit</strong></a> ·
-  <a href="README.en.md"><strong>English</strong></a>
+  <a href="media-kit/README.md"><strong>Media Kit</strong></a>
+</p>
+
+<p align="center">
+  <strong>Português</strong> ·
+  <a href="README.en.md">English</a> ·
+  <a href="README.bor.md">Bororo (bor)</a> ·
+  <a href="README.ter.md">Terena (ter)</a>
 </p>
 
 <p align="center">
