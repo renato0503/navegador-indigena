@@ -1,15 +1,15 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media-kit/banners/readme-banner-ter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="media-kit/banners/readme-banner-ter-light.png">
-    <img alt="Navegador Indígena — Terena (ter)" src="media-kit/banners/readme-banner-ter-dark.png" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme-banner-ter-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme-banner-ter-light.png">
+    <img alt="Navegador Indígena — Terena (ter)" src="assets/readme-banner-ter-dark.png" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://renato0503.github.io/navegador-indigena/"><strong>Download</strong></a> ·
-  <a href="https://github.com/renato0503/navegador-indigena/releases"><strong>Releases</strong></a> ·
-  <a href="media-kit/README.md"><strong>Media Kit</strong></a>
+  <a href="https://renato0503.github.io/navegador-indigena/"><strong>⬇ Download</strong></a> ·
+  <a href="https://github.com/renato0503/navegador-indigena/releases/latest"><strong>Release v0.1.0</strong></a> ·
+  <a href="https://github.com/renato0503/navegador-indigena/issues"><strong>Feedback</strong></a>
 </p>
 
 <p align="center">
@@ -23,22 +23,10 @@
 
 # Terena (`ter`)
 
-> **Em revisão comunitária / Under community review**
->
-> O **Navegador Indígena** nunca gera nem publica traduções automáticas em línguas indígenas. Esta apresentação em **Terena (`ter`)** aguarda a redação e validação de falantes e educadores Terena.
->
-> *Navegador Indígena never uses machine translation for Indigenous languages. This Terena (`ter`) page awaits writing and review by Terena speakers and educators.*
+> **Em preparação comunitária.** O **Navegador Indígena** nunca gera traduções automáticas em línguas indígenas — esta página em Terena será atualizada junto com falantes e educadores Terena.
 
----
+## Como baixar e testar
 
-## Estado atual do suporte ao Terena (`ter`)
-
-- **Seletor de idioma e manifesto prontos:** o Terena já participa da seleção de idiomas do navegador nos modos bilíngue (**Português ↔ Terena** e **Inglês ↔ Terena**) e imersivo.
-- **Pacotes independentes `.nipack`:** assim que o léxico, a ortografia e o acervo Terena forem aprovados pela comunidade, poderão ser instalados imediatamente via pendrive (`.nipack`) ou atualização online, sem precisar reinstalar o navegador.
-- **Voz sintética experimental (opcional):** o serviço opcional `voice-api` já oferece síntese de fala (`facebook/mms-tts-ter`, CC BY-NC 4.0) para avaliação futura com falantes nativos.
-
-## Links e participação comunitária
-
-- **Baixar o navegador:** [Página de Download](https://renato0503.github.io/navegador-indigena/) · [GitHub Releases](https://github.com/renato0503/navegador-indigena/releases)
-- **Portal parceiro (prévia):** [previews.terradoc.org/terena/inicio/](https://previews.terradoc.org/terena/inicio/)
-- **Como colaborar (CLPI / FPIC):** veja [CONTRIBUTING.md](CONTRIBUTING.md) ou abra uma solicitação em [Issues](https://github.com/renato0503/navegador-indigena/issues).
+1. Baixe **[NavegadorIndigena-0.1.0-win-x64.exe](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.1.0-win-x64.exe)** (instalador sem administrador) ou **[NavegadorIndigena-0.1.0-win-x64.zip](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.1.0-win-x64.zip)** (portátil).
+2. No seletor de idioma do navegador, escolha **Terena (`ter`)** — a base já funciona sem quebrar e está pronta para receber o pacote `ter.nipack` via pendrive assim que o léxico e a ortografia forem aprovados pela comunidade.
+3. Quer participar da revisão Terena? Veja [CONTRIBUTING.md](CONTRIBUTING.md) ou abra uma mensagem em [Issues](https://github.com/renato0503/navegador-indigena/issues).

@@ -1,15 +1,15 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media-kit/banners/readme-banner-bor-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="media-kit/banners/readme-banner-bor-light.png">
-    <img alt="Navegador Indígena — Boe Wadáru · Bororo (bor)" src="media-kit/banners/readme-banner-bor-dark.png" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme-banner-bor-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme-banner-bor-light.png">
+    <img alt="Navegador Indígena — Boe Wadáru · Bororo (bor)" src="assets/readme-banner-bor-dark.png" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://renato0503.github.io/navegador-indigena/"><strong>Download</strong></a> ·
-  <a href="https://github.com/renato0503/navegador-indigena/releases"><strong>Releases</strong></a> ·
-  <a href="media-kit/README.md"><strong>Media Kit</strong></a>
+  <a href="https://renato0503.github.io/navegador-indigena/"><strong>⬇ Download</strong></a> ·
+  <a href="https://github.com/renato0503/navegador-indigena/releases/latest"><strong>Release v0.1.0</strong></a> ·
+  <a href="https://github.com/renato0503/navegador-indigena/issues"><strong>Feedback</strong></a>
 </p>
 
 <p align="center">
@@ -24,9 +24,12 @@
 # Boe Wadáru · Bororo (`bor`)
 
 > **Proposta lexical baseada no CorBo (Fabrício Ferraz Gerardi, CC BY 4.0).**
-> Os termos Bororo abaixo vêm diretamente de verbetes registrados no CorBo e no portal *Boe Eno Moto*, com o número de cada verbete indicado para revisão com falantes nativos. Frases completas em Bororo serão publicadas após validação comunitária.
+> Os termos Bororo abaixo vêm diretamente de verbetes registrados no CorBo e no portal *Boe Eno Moto*, com o número de cada verbete indicado para revisão com falantes nativos.
 
----
+## Como baixar e testar
+
+1. Baixe **[NavegadorIndigena-0.1.0-win-x64.exe](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.1.0-win-x64.exe)** (instalador sem administrador) ou **[NavegadorIndigena-0.1.0-win-x64.zip](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.1.0-win-x64.zip)** (portátil para pendrive).
+2. Abra o navegador (funciona **sem internet**) e experimente buscar `adugo`, `bapera` ou `joruduwawo`, testar a oficina **Bapera Atugodo** com exportação PDF A4 e o teclado Bororo (`a b c d e g i j k m n o p r t u w á é í ó ú`).
 
 ## Bataru · Emaru · Joruduwawo (Vocabulário CorBo no Navegador)
 
@@ -46,19 +49,7 @@
 | **bitudo** | `#814` | Apagar (`erase`) |
 | **iado** | `#1529` | Concluir lição (`finish`) |
 
----
+## Recursos complementares (`bor`)
 
-## Recursos disponíveis offline (`bor`)
-
-- **Bataru & Emaru (CorBo):** 4.952 verbetes offline, morfologia, autocompletar e até 5 exemplos paralelos reais (textos escolares e documentais primeiro), em **PT ↔ Bororo** e **EN ↔ Bororo**.
-- **Joruduwawo & Bapera Atugodo:** trilhas de aprendizagem do CorBo, oficina escolar por faixa etária, caderno local e exportação A4 em PDF/impressão.
-- **Alfabeto Bororo (22 grafemas):** `a b c d e g i j k m n o p r t u w á é í ó ú` — teclado virtual integrado + pacote aberto [Keyman (MIT)](keyboards/bororo/README.md) + dados [Unicode CLDR (`bor.xml`)](cldr/README.md).
-- **Corretor ortográfico Hunspell (`bor`):** 24.288 formas servidas localmente sem internet (formas não revisadas sinalizadas).
-- **Pacote `.nipack`:** `bor.nipack` pronto para importação por pendrive em escolas sem internet.
-
-## Links e referências
-
-- **Download:** [renato0503.github.io/navegador-indigena](https://renato0503.github.io/navegador-indigena/) · [GitHub Releases](https://github.com/renato0503/navegador-indigena/releases)
-- **CorBo (CC BY 4.0):** DOI [`10.5281/zenodo.12110451`](https://doi.org/10.5281/zenodo.12110451) · Fabrício Ferraz Gerardi (`LanguageStructure`)
-- **Boe Eno Moto:** [boeenomoto.terradoc.org](https://boeenomoto.terradoc.org/pt/index.html)
-- **Revisão comunitária:** veja [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Teclado aberto Keyman (MIT):** [`keyboards/bororo/`](keyboards/bororo/README.md) · **Unicode CLDR (`bor.xml`):** [`cldr/`](cldr/README.md)
+- **CorBo (CC BY 4.0):** DOI [`10.5281/zenodo.12110451`](https://doi.org/10.5281/zenodo.12110451) · **Boe Eno Moto:** [boeenomoto.terradoc.org](https://boeenomoto.terradoc.org/pt/index.html)

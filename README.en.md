@@ -1,15 +1,15 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media-kit/banners/readme-banner-en-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="media-kit/banners/readme-banner-en-light.png">
-    <img alt="Navegador Indígena — Open-source offline-first desktop browser for Brazilian Indigenous languages" src="media-kit/banners/readme-banner-en-dark.png" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme-banner-en-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/readme-banner-en-light.png">
+    <img alt="Navegador Indígena — Open-source offline-first desktop browser for Brazilian Indigenous languages" src="assets/readme-banner-en-dark.png" width="100%">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://renato0503.github.io/navegador-indigena/"><strong>Download Page</strong></a> ·
-  <a href="https://github.com/renato0503/navegador-indigena/releases"><strong>Releases</strong></a> ·
-  <a href="media-kit/README.md"><strong>Media Kit</strong></a>
+  <a href="https://renato0503.github.io/navegador-indigena/"><strong>⬇ Download Page</strong></a> ·
+  <a href="https://github.com/renato0503/navegador-indigena/releases/latest"><strong>Latest Release (v0.1.0)</strong></a> ·
+  <a href="https://github.com/renato0503/navegador-indigena/issues"><strong>Send Feedback</strong></a>
 </p>
 
 <p align="center">
@@ -21,33 +21,26 @@
 
 ---
 
-**Navegador Indígena** is an open-source, non-commercial, **offline-first** desktop web browser built to support everyday, school, and community use of Brazilian Indigenous languages.
+**Navegador Indígena** is a free, open-source, **offline-first** desktop web browser built for Brazilian Indigenous languages — supporting **Portuguese (`pt`) ↔ Indigenous** and **English (`en`) ↔ Indigenous**, starting with **Bororo (`bor`)** and laying the foundation for **Terena (`ter`)**.
 
-It supports bidirectional **Portuguese (`pt`) ↔ Indigenous languages** and **English (`en`) ↔ Indigenous languages**, starting with **Bororo (`bor`)** and laying the foundation for **Terena (`ter`)**, **Enawenê-Nawê (`enw`)**, **Haliti-Paresi (`pab`)**, and **Xavante (`xav`)**.
+## How to download and install (Windows)
 
-## Downloads
+1. **Installer (recommended, no admin rights required):** download **[NavegadorIndigena-0.1.0-win-x64.exe](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.1.0-win-x64.exe)** and run it. If Windows SmartScreen appears, click **More info → Run anyway** (you can verify the file against `SHA256SUMS.txt`).
+2. **Portable ZIP (USB-ready, no installation):** download **[NavegadorIndigena-0.1.0-win-x64.zip](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.1.0-win-x64.zip)**, extract it, and run **`Navegador Indígena.exe`**.
+3. **Offline language pack:** `bor.nipack` can be imported without internet in **Settings → Language packs → Import pack (.nipack)**.
 
-Get the latest installers from the **[Download Page](https://renato0503.github.io/navegador-indigena/)** or **[GitHub Releases](https://github.com/renato0503/navegador-indigena/releases)**:
+## Quick test checklist (works offline)
 
-- **Windows (x64):** per-user NSIS installer (`.exe`, no admin rights required) & portable `.zip`
-- **Linux (x64):** `.AppImage` & `.deb`
-- **macOS:** `.dmg` (`arm64` & `x64`)
-- **Offline school updates:** standalone `.nipack` language packs verified by SHA-256 (`SHA256SUMS.txt` included in every release)
+1. Switch the top-bar bridge selector from `PT` to `EN`.
+2. Search `jaguar`, `seed`, `adugo`, or `bapera` in the dictionary (`▤`) to explore definitions, morphology and up to 5 real parallel corpus examples.
+3. Try **Assisted translation (`⇄`)** for similar corpus sentences and word-by-word dictionary glosses.
+4. Open **Learning paths** or **Writing workshop** on the New Tab and test **Save PDF** (A4 blank or filled worksheet).
+5. Try the built-in **Virtual keyboard (`⌨`)** and slash commands (`/new tab`, `/buscar adugo`).
 
-## Highlights
-
-- **Offline dictionary, morphology & parallel examples** powered by *CorBo* (CC BY 4.0), prioritizing school and documentary texts.
-- **Bridge language switcher (`PT` / `EN`)** with transparent fallback labels and English → Portuguese bridge lookup (e.g., searching *"jaguar"* finds *adugo*).
-- **Learning paths & writing workshop** with local notebook persistence and offline A4 print / PDF export.
-- **Virtual keyboard + open MIT Keyman keyboard** ([`keyboards/bororo/`](keyboards/bororo/README.md)) and **Unicode CLDR core data** ([`cldr/bor.xml`](cldr/README.md)).
-- **Community governance (FPIC/CLPI & CARE):** zero machine-invented Indigenous UI translations; restricted works (*Pão Kurirewu Bataru*, CC BY-NC-ND 4.0) strictly excluded.
-
-## Brand & Media Kit
-
-All 47 official assets (SVG, PNG, ICO, favicons, flat colors, multicolor, 3D renders, logos and GitHub banners) are available in [`media-kit/`](media-kit/README.md).
+Found a bug or want to share feedback? [Open an issue](https://github.com/renato0503/navegador-indigena/issues).
 
 ## Credits & Licenses
 
 - **Coordination:** Renato Rosa
-- **Bororo linguistic data:** *CorBo: Corpus da Língua Bororo* (`v0.11.0`, DOI `10.5281/zenodo.12110451`) by Fabrício Ferraz Gerardi (`LanguageStructure`), **CC BY 4.0**.
-- **Software & Media Kit:** **MIT License** ([LICENSE](LICENSE) · [CREDITS.md](CREDITS.md)).
+- **Bororo data:** *CorBo: Corpus da Língua Bororo* (`v0.11.0`, DOI [`10.5281/zenodo.12110451`](https://doi.org/10.5281/zenodo.12110451)) by Fabrício Ferraz Gerardi (`LanguageStructure`), **CC BY 4.0**.
+- **Software:** MIT License ([LICENSE](LICENSE) · [CREDITS.md](CREDITS.md)).
