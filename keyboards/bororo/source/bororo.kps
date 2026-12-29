@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package>
+  <System>
+    <KeymanDeveloperVersion>17.0.0.0</KeymanDeveloperVersion>
+    <FileVersion>7.0</FileVersion>
+  </System>
+  <Options>
+    <ExecuteProgram></ExecuteProgram>
+    <ReadMeFile>readme.htm</ReadMeFile>
+    <LicenseFile>..\LICENSE.md</LicenseFile>
+    <MSIFileName></MSIFileName>
+    <MSIOptions></MSIOptions>
+  </Options>
+  <StartMenu>
+    <Folder></Folder>
+    <Items/>
+  </StartMenu>
+  <Info>
+    <Name URL="">Bororo (Navegador Indígena)</Name>
+    <Copyright URL="">© 2026 Renato Rosa (MIT)</Copyright>
+    <Author URL="https://github.com/renato0503/NavegadorIndigena">Renato Rosa</Author>
+    <Version URL="">1.0.0</Version>
+    <Description>Teclado aberto (MIT) para a língua Bororo (ISO 639-3: bor), compatível com Windows, macOS, Linux, Android, iOS e web.</Description>
+  </Info>
+  <Files>
+    <File>
+      <Name>..\build\bororo.kmx</Name>
+      <Description>Teclado Bororo (Desktop)</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.kmx</FileType>
+    </File>
+    <File>
+      <Name>..\build\bororo.js</Name>
+      <Description>Teclado Bororo (Web / Android / iOS)</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.js</FileType>
+    </File>
+    <File>
+      <Name>welcome.htm</Name>
+      <Description>Guia de uso</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.htm</FileType>
+    </File>
+    <File>
+      <Name>readme.htm</Name>
+      <Description>Leia-me</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.htm</FileType>
+    </File>
+    <File>
+      <Name>..\LICENSE.md</Name>
+      <Description>Licença MIT</Description>
+      <CopyLocation>0</CopyLocation>
+      <FileType>.md</FileType>
+    </File>
+  </Files>
+  <Keyboards>
+    <Keyboard>
+      <Name>Bororo (Navegador Indígena)</Name>
+      <ID>bororo</ID>
+      <Version>1.0.0</Version>
+      <Languages>
+        <Language ID="bor">Bororo</Language>
+      </Languages>
+    </Keyboard>
+  </Keyboards>
+  <Strings/>
+</Package>

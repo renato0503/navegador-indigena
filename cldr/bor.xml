@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE ldml SYSTEM "../../common/dtd/ldml.dtd">
+<!--
+  Dados básicos iniciais (Core Data for New Locales) para Bororo (ISO 639-3: bor)
+  Projeto Navegador Indígena — derivado de language-packs/bor/manifest.json e CorBo (CC BY 4.0).
+  Pendente de revisão final com falantes Bororo antes da submissão ao Unicode CLDR.
+-->
+<ldml>
+  <identity>
+    <version number="$Revision$"/>
+    <language type="bor"/>
+  </identity>
+  <localeDisplayNames>
+    <languages>
+      <language type="bor">Boe Wadáru</language>
+    </languages>
+  </localeDisplayNames>
+  <layout>
+    <orientation>
+      <characterOrder>left-to-right</characterOrder>
+      <lineOrder>top-to-bottom</lineOrder>
+    </orientation>
+  </layout>
+  <characters>
+    <exemplarCharacters>[a á b c d e é g i í j k m n o ó p r t u ú w]</exemplarCharacters>
+    <exemplarCharacters type="auxiliary">[f h l q s v x y z]</exemplarCharacters>
+    <exemplarCharacters type="index">[A B C D E G I J K M N O P R T U W]</exemplarCharacters>
+    <exemplarCharacters type="numbers">[\- ‑ , . % ‰ + 0 1 2 3 4 5 6 7 8 9]</exemplarCharacters>
+    <exemplarCharacters type="punctuation">[\- ‐ ‑ – — , ; \: ! ? . … ' ‘ ’ " “ ” ( ) \[ \] § @ * / \&amp; #]</exemplarCharacters>
+  </characters>
+  <delimiters>
+    <quotationStart>“</quotationStart>
+    <quotationEnd>”</quotationEnd>
+    <alternateQuotationStart>‘</alternateQuotationStart>
+    <alternateQuotationEnd>’</alternateQuotationEnd>
+  </delimiters>
+  <numbers>
+    <defaultNumberingSystem>latn</defaultNumberingSystem>
+    <symbols numberSystem="latn">
+      <decimal>,</decimal>
+      <group>.</group>
+    </symbols>
+  </numbers>
+</ldml>

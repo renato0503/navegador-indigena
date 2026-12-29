@@ -1,0 +1,37 @@
+c Teclado aberto para a língua Bororo (ISO 639-3: bor)
+c Licença: MIT — projeto Navegador Indígena (criação original, sem código da SIL Brasil)
+c Ortografia (language-packs/bor/manifest.json): a b c d e g i j k m n o p r t u w á é í ó ú
+
+store(&VERSION) '15.0'
+store(&NAME) 'Bororo (Navegador Indígena)'
+store(&COPYRIGHT) '© 2026 Renato Rosa (MIT)'
+store(&KEYBOARDVERSION) '1.0.0'
+store(&TARGETS) 'any'
+store(&LAYOUTFILE) 'bororo.keyman-touch-layout'
+store(&MESSAGE) 'Teclado aberto (MIT) para a língua Bororo (bor).'
+
+begin Unicode > use(main)
+
+store(vogal)       'aeiouAEIOU'
+store(vogalAguda)  'áéíóúÁÉÍÓÚ'
+
+group(main) using keys
+
+c Acento agudo com tecla morta apóstrofo (') ou acento agudo (´)
+"'" + any(vogal) > index(vogalAguda, 2)
+U+00B4 + any(vogal) > index(vogalAguda, 2)
+
+c Apóstrofo literal digitando duas vezes
+"'" + "'" > "'"
+
+c Atalho direto com AltGr (Right Alt) + vogal
++ [RALT K_A] > 'á'
++ [RALT K_E] > 'é'
++ [RALT K_I] > 'í'
++ [RALT K_O] > 'ó'
++ [RALT K_U] > 'ú'
++ [SHIFT RALT K_A] > 'Á'
++ [SHIFT RALT K_E] > 'É'
++ [SHIFT RALT K_I] > 'Í'
++ [SHIFT RALT K_O] > 'Ó'
++ [SHIFT RALT K_U] > 'Ú'

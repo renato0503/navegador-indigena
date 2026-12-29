@@ -1,0 +1,113 @@
+{
+  "phone": {
+    "font": "sans-serif",
+    "layer": [
+      {
+        "id": "default",
+        "row": [
+          {
+            "id": 1,
+            "key": [
+              { "id": "K_W", "text": "w" },
+              { "id": "K_E", "text": "e", "sk": [{ "id": "U_00E9", "text": "é" }] },
+              { "id": "K_R", "text": "r" },
+              { "id": "K_T", "text": "t" },
+              { "id": "K_U", "text": "u", "sk": [{ "id": "U_00FA", "text": "ú" }] },
+              { "id": "K_I", "text": "i", "sk": [{ "id": "U_00ED", "text": "í" }] },
+              { "id": "K_O", "text": "o", "sk": [{ "id": "U_00F3", "text": "ó" }] },
+              { "id": "K_P", "text": "p" }
+            ]
+          },
+          {
+            "id": 2,
+            "key": [
+              { "id": "K_A", "text": "a", "sk": [{ "id": "U_00E1", "text": "á" }] },
+              { "id": "K_D", "text": "d" },
+              { "id": "K_G", "text": "g" },
+              { "id": "K_J", "text": "j" },
+              { "id": "K_K", "text": "k" },
+              { "id": "K_C", "text": "c" },
+              { "id": "K_B", "text": "b" },
+              { "id": "K_N", "text": "n" },
+              { "id": "K_M", "text": "m" }
+            ]
+          },
+          {
+            "id": 3,
+            "key": [
+              { "id": "K_SHIFT", "text": "⇧", "nextlayer": "shift", "sp": "1", "width": "130" },
+              { "id": "U_00E1", "text": "á" },
+              { "id": "U_00E9", "text": "é" },
+              { "id": "U_00ED", "text": "í" },
+              { "id": "U_00F3", "text": "ó" },
+              { "id": "U_00FA", "text": "ú" },
+              { "id": "K_BKSP", "text": "⌫", "sp": "1", "width": "130" }
+            ]
+          },
+          {
+            "id": 4,
+            "key": [
+              { "id": "K_HYPHEN", "text": "-", "width": "120" },
+              { "id": "K_SPACE", "text": "Bororo", "width": "520" },
+              { "id": "K_PERIOD", "text": ".", "width": "120" },
+              { "id": "K_ENTER", "text": "↵", "sp": "1", "width": "160" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shift",
+        "row": [
+          {
+            "id": 1,
+            "key": [
+              { "id": "K_W", "text": "W", "nextlayer": "default" },
+              { "id": "K_E", "text": "E", "nextlayer": "default", "sk": [{ "id": "U_00C9", "text": "É" }] },
+              { "id": "K_R", "text": "R", "nextlayer": "default" },
+              { "id": "K_T", "text": "T", "nextlayer": "default" },
+              { "id": "K_U", "text": "U", "nextlayer": "default", "sk": [{ "id": "U_00DA", "text": "Ú" }] },
+              { "id": "K_I", "text": "I", "nextlayer": "default", "sk": [{ "id": "U_00CD", "text": "Í" }] },
+              { "id": "K_O", "text": "O", "nextlayer": "default", "sk": [{ "id": "U_00D3", "text": "Ó" }] },
+              { "id": "K_P", "text": "P", "nextlayer": "default" }
+            ]
+          },
+          {
+            "id": 2,
+            "key": [
+              { "id": "K_A", "text": "A", "nextlayer": "default", "sk": [{ "id": "U_00C1", "text": "Á" }] },
+              { "id": "K_D", "text": "D", "nextlayer": "default" },
+              { "id": "K_G", "text": "G", "nextlayer": "default" },
+              { "id": "K_J", "text": "J", "nextlayer": "default" },
+              { "id": "K_K", "text": "K", "nextlayer": "default" },
+              { "id": "K_C", "text": "C", "nextlayer": "default" },
+              { "id": "K_B", "text": "B", "nextlayer": "default" },
+              { "id": "K_N", "text": "N", "nextlayer": "default" },
+              { "id": "K_M", "text": "M", "nextlayer": "default" }
+            ]
+          },
+          {
+            "id": 3,
+            "key": [
+              { "id": "K_SHIFT", "text": "⇧", "nextlayer": "default", "sp": "2", "width": "130" },
+              { "id": "U_00C1", "text": "Á", "nextlayer": "default" },
+              { "id": "U_00C9", "text": "É", "nextlayer": "default" },
+              { "id": "U_00CD", "text": "Í", "nextlayer": "default" },
+              { "id": "U_00D3", "text": "Ó", "nextlayer": "default" },
+              { "id": "U_00DA", "text": "Ú", "nextlayer": "default" },
+              { "id": "K_BKSP", "text": "⌫", "sp": "1", "width": "130" }
+            ]
+          },
+          {
+            "id": 4,
+            "key": [
+              { "id": "K_HYPHEN", "text": "-", "width": "120" },
+              { "id": "K_SPACE", "text": "Bororo", "width": "520" },
+              { "id": "K_PERIOD", "text": ".", "width": "120" },
+              { "id": "K_ENTER", "text": "↵", "sp": "1", "width": "160" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

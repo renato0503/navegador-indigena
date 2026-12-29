@@ -1,0 +1,340 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navegador Indígena — Download</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <meta name="description" content="Navegador desktop de código aberto e offline-first para línguas indígenas brasileiras, começando pelo Bororo.">
+  <style>
+    :root {
+      --bg: #faf8f1;
+      --surface: #fffef9;
+      --text: #233c35;
+      --muted: #52635c;
+      --green: #154e45;
+      --green-hover: #24665b;
+      --dark: #173e38;
+      --line: #d8d8cb;
+      --gold: #e9b967;
+      --accent: #d58b39;
+      --soft: #ece5cc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+    header {
+      background: var(--dark);
+      color: #fff;
+      padding: 44px 20px 48px;
+      border-bottom: 4px solid var(--gold);
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    h1 {
+      margin: 14px 0 12px;
+      font-size: clamp(28px, 4.5vw, 42px);
+      line-height: 1.15;
+    }
+    .lead {
+      max-width: 680px;
+      margin: 0 0 24px;
+      font-size: 18px;
+      color: #e6efe9;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    main {
+      padding: 36px 20px 56px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      color: var(--dark);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card.featured {
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px rgba(21, 78, 69, 0.14);
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 19px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--dark);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: #fff;
+      font-size: 15px;
+    }
+    .btn:hover { background: var(--green-hover); border-color: var(--green-hover); }
+    .btn.secondary {
+      background: transparent;
+      color: var(--green);
+    }
+    .btn.secondary:hover { background: #e9f1ed; }
+    .notice {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 32px;
+      font-size: 14px;
+    }
+    .notice strong { color: var(--dark); }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .feat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .feat h3 { margin: 0 0 6px; font-size: 16px; color: var(--dark); }
+    .feat p { margin: 0; font-size: 14px; color: var(--muted); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      background: #efeadd;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    a { color: var(--green); }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px 36px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand"><img src="logo.svg" alt="" width="28" height="28" style="border-radius:6px"> Navegador Indígena</div>
+      <h1>Navegador desktop para línguas indígenas brasileiras</h1>
+      <p class="lead">
+        Código aberto, gratuito e pronto para funcionar sem internet. Começa pelo
+        <strong>Bororo (bor)</strong>, com dicionário, corpus paralelo, tradução assistida,
+        trilhas de aprendizagem e oficina escolar, e já traz base para o <strong>Terena (ter)</strong>.
+      </p>
+      <div class="meta-row">
+        <span class="pill" id="versionPill">Versão atual: verificando releases…</span>
+        <span class="pill">Sem fins comerciais · MIT + CC BY 4.0</span>
+        <span class="pill">Windows · Linux · macOS</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h2>Baixar para o seu computador</h2>
+      <div class="grid">
+        <article class="card" id="card-win">
+          <h3>Windows <span class="badge" id="badge-win">64 bits</span></h3>
+          <p>Instalador por usuário (não exige senha de administrador) ou versão portátil em ZIP para pendrive.</p>
+          <div class="actions">
+            <a class="btn" id="dl-win-nsis" href="https://github.com/renato0503/navegador-indigena/releases">Instalador Windows (.exe)</a>
+            <a class="btn secondary" id="dl-win-zip" href="https://github.com/renato0503/navegador-indigena/releases">Versão portátil (.zip)</a>
+          </div>
+        </article>
+
+        <article class="card" id="card-linux">
+          <h3>Linux <span class="badge" id="badge-linux">64 bits</span></h3>
+          <p>Pacote <code>.AppImage</code> portátil ou pacote <code>.deb</code> para Ubuntu, Debian e laboratórios escolares.</p>
+          <div class="actions">
+            <a class="btn" id="dl-linux-appimage" href="https://github.com/renato0503/navegador-indigena/releases">Baixar AppImage</a>
+            <a class="btn secondary" id="dl-linux-deb" href="https://github.com/renato0503/navegador-indigena/releases">Baixar pacote .deb</a>
+          </div>
+        </article>
+
+        <article class="card" id="card-mac">
+          <h3>macOS <span class="badge" id="badge-mac">Apple Silicon e Intel</span></h3>
+          <p>Imagem de disco <code>.dmg</code> pronta para arrastar para a pasta Aplicativos.</p>
+          <div class="actions">
+            <a class="btn" id="dl-mac-arm64" href="https://github.com/renato0503/navegador-indigena/releases">macOS Apple Silicon (.dmg)</a>
+            <a class="btn secondary" id="dl-mac-x64" href="https://github.com/renato0503/navegador-indigena/releases">macOS Intel (.dmg)</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="notice">
+        <strong>Conferência de integridade e primeiro aviso do sistema:</strong>
+        todos os arquivos acompanham o arquivo <a id="dl-sha" href="https://github.com/renato0503/navegador-indigena/releases"><code>SHA256SUMS.txt</code></a>.
+        Enquanto o projeto não possui certificado comercial de assinatura, o Windows pode mostrar o aviso do SmartScreen —
+        basta clicar em <em>Mais informações → Executar assim mesmo</em>. No macOS, clique com o botão direito no aplicativo e escolha <em>Abrir</em>.
+      </div>
+
+      <h2>O que já funciona offline</h2>
+      <div class="features">
+        <div class="feat">
+          <h3>Dicionário e exemplos reais</h3>
+          <p>Consulta local ao léxico Bororo (CorBo), busca por lema/morfologia e exemplos paralelos com prioridade para textos escolares e documentais.</p>
+        </div>
+        <div class="feat">
+          <h3>Tradução assistida</h3>
+          <p>Busca frases semelhantes no corpus paralelo e mostra a glosa palavra a palavra como apoio lexical, sem inventar traduções automáticas.</p>
+        </div>
+        <div class="feat">
+          <h3>Oficina escolar e PDF A4</h3>
+          <p>Trilhas progressivas, atividades por idade, caderno de escrita com salvamento local e exportação para folha A4 em branco ou preenchida.</p>
+        </div>
+        <div class="feat">
+          <h3>Teclado e voz opcional</h3>
+          <p>Teclado virtual integrado para páginas locais e externas, comandos com <code>/</code> e suporte opcional ao serviço local de voz (TTS/ASR).</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Projeto sem fins comerciais coordenado por Renato Rosa. Dados Bororo: CorBo (Fabrício Ferraz Gerardi, CC BY 4.0).</span>
+      <span>
+        <a href="https://github.com/renato0503/navegador-indigena">Código-fonte no GitHub</a> ·
+        <a href="https://github.com/renato0503/navegador-indigena/releases">Todas as versões</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const repo = 'renato0503/navegador-indigena';
+      const releasesUrl = 'https://github.com/' + repo + '/releases';
+      const ua = navigator.userAgent || '';
+      const os = /Windows/i.test(ua) ? 'win' : /Mac OS X|Macintosh/i.test(ua) ? 'mac' : /Linux/i.test(ua) ? 'linux' : '';
+      if (os) {
+        const card = document.getElementById('card-' + os);
+        const badge = document.getElementById('badge-' + os);
+        if (card) card.classList.add('featured');
+        if (badge) badge.textContent = 'Recomendado para este PC';
+      }
+
+      function bind(id, asset) {
+        const el = document.getElementById(id);
+        if (el && asset && asset.browser_download_url) {
+          el.href = asset.browser_download_url;
+          if (asset.size) {
+            const mb = (asset.size / (1024 * 1024)).toFixed(1).replace('.', ',');
+            el.textContent += ' (' + mb + ' MB)';
+          }
+        }
+      }
+
+      fetch('https://api.github.com/repos/' + repo + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (rel) {
+          const pill = document.getElementById('versionPill');
+          if (!rel || !Array.isArray(rel.assets)) {
+            if (pill) pill.textContent = 'Versões disponíveis no GitHub Releases';
+            return;
+          }
+          if (pill) pill.textContent = 'Versão atual: ' + (rel.tag_name || rel.name || 'última');
+          const find = function (re) { return rel.assets.find(function (a) { return re.test(a.name); }); };
+          bind('dl-win-nsis', find(/win-x64\.exe$/i) || find(/\.exe$/i));
+          bind('dl-win-zip', find(/win-x64\.zip$/i));
+          bind('dl-linux-appimage', find(/\.AppImage$/i));
+          bind('dl-linux-deb', find(/\.deb$/i));
+          bind('dl-mac-arm64', find(/mac-arm64\.dmg$/i));
+          bind('dl-mac-x64', find(/mac-x64\.dmg$/i));
+          const sha = find(/^SHA256SUMS\.txt$/i);
+          if (sha) {
+            const shaEl = document.getElementById('dl-sha');
+            if (shaEl) shaEl.href = sha.browser_download_url;
+          }
+        })
+        .catch(function () {
+          const pill = document.getElementById('versionPill');
+          if (pill) pill.innerHTML = 'Baixe em <a style="color:#e9b967" href="' + releasesUrl + '">GitHub Releases</a>';
+        });
+    })();
+  </script>
+</body>
+</html>
+
