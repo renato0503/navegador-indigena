@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media-kit/banners/readme-banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="media-kit/banners/readme-banner-light.png">
-    <img alt="Navegador Indígena — Bororo (bor)" src="media-kit/banners/readme-banner-dark.png" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="media-kit/banners/readme-banner-bor-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="media-kit/banners/readme-banner-bor-light.png">
+    <img alt="Navegador Indígena — Boe Wadáru · Bororo (bor)" src="media-kit/banners/readme-banner-bor-dark.png" width="100%">
   </picture>
 </p>
 

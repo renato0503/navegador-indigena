@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media-kit/banners/readme-banner-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="media-kit/banners/readme-banner-light.png">
-    <img alt="Navegador Indígena — Terena (ter)" src="media-kit/banners/readme-banner-dark.png" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="media-kit/banners/readme-banner-ter-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="media-kit/banners/readme-banner-ter-light.png">
+    <img alt="Navegador Indígena — Terena (ter)" src="media-kit/banners/readme-banner-ter-dark.png" width="100%">
   </picture>
 </p>
 
