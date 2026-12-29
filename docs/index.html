@@ -3,1144 +3,338 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Navegador Indígena — Navegue na web em língua indígena, mesmo sem internet</title>
-  <meta name="description" content="Navegador desktop gratuito, de código aberto e offline-first para línguas indígenas brasileiras. Dicionário Bororo (CorBo), corpus paralelo, oficina escolar A4 e pacotes .nipack por pendrive.">
-  <meta property="og:title" content="Navegador Indígena — Download Oficial">
-  <meta property="og:description" content="Navegador desktop offline-first para línguas indígenas brasileiras (Bororo & Terena). Código aberto MIT + dados CorBo CC BY 4.0.">
+  <title>Navegador Indígena — A língua indígena no centro da tela, sem internet</title>
+  <meta name="description" content="Navegador desktop gratuito, de código aberto (MIT) e offline-first para línguas indígenas brasileiras. Começa pelo Bororo (4.964 verbetes CorBo, 20.037 frases paralelas) e cabe num pendrive.">
+  <meta name="theme-color" content="#0B1F1B">
+  <meta property="og:title" content="Navegador Indígena — Offline-first para línguas indígenas brasileiras">
+  <meta property="og:description" content="4.964 verbetes CorBo, 20.037 frases paralelas, corretor local e oficina escolar A4. Sem internet, sem senha de administrador, código aberto MIT.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
-  <link rel="shortcut icon" href="favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --forest-deep: #0b221d;
-      --forest: #143b33;
-      --forest-mid: #1c5045;
-      --cream: #faf7ef;
-      --paper: #fffdf7;
-      --sand: #efe8d5;
-      --ink: #172b26;
-      --muted: #4b615a;
-      --gold: #eab659;
-      --gold-soft: #f7d694;
-      --urucum: #c94c2e;
-      --leaf: #2d8a78;
-      --line: #dcd5c1;
-      --radius: 18px;
-      --font-display: "Fraunces", Georgia, serif;
-      --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-      --font-mono: "JetBrains Mono", Consolas, monospace;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    }
-
-    body {
-      margin: 0;
-      font: 16px/1.6 var(--font-sans);
-      color: var(--ink);
-      background: var(--cream);
-      overflow-x: hidden;
-    }
-
-    a { color: var(--forest-mid); }
-    a:focus-visible, button:focus-visible, input:focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 2px;
-    }
-
-    .wrap {
-      width: min(1120px, 100% - 32px);
-      margin-inline: auto;
-    }
-
-    /* Topbar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(11, 34, 29, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(234, 182, 89, 0.22);
-    }
-    .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      min-height: 64px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--cream);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.01em;
-    }
-    .brand img {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      display: block;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      color: #d6e4df;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    .nav-links a:hover { color: var(--gold-soft); }
-    .lang-toggle {
-      display: inline-flex;
-      border: 1px solid rgba(234, 182, 89, 0.45);
-      border-radius: 999px;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.06);
-    }
-    .lang-toggle button {
-      border: 0;
-      background: transparent;
-      color: #d6e4df;
-      font: 600 12px/1 var(--font-sans);
-      padding: 7px 11px;
-      cursor: pointer;
-    }
-    .lang-toggle button[aria-pressed="true"] {
-      background: var(--gold);
-      color: var(--forest-deep);
-    }
-
-    /* Hero — Pátio Circular */
-    .hero {
-      position: relative;
-      background: radial-gradient(circle at 78% 36%, #1f5a4d 0%, var(--forest) 45%, var(--forest-deep) 100%);
-      color: var(--cream);
-      padding: clamp(44px, 7vw, 88px) 0 clamp(56px, 8vw, 96px);
-      border-bottom: 4px solid var(--urucum);
-      overflow: hidden;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.85fr);
-      gap: clamp(28px, 5vw, 56px);
-      align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--gold-soft);
-      background: rgba(234, 182, 89, 0.14);
-      border: 1px solid rgba(234, 182, 89, 0.35);
-      padding: 6px 13px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(32px, 5vw, 56px);
-      line-height: 1.08;
-      margin: 0 0 18px;
-      letter-spacing: -0.02em;
-    }
-    .hero h1 em {
-      font-style: normal;
-      color: var(--gold);
-    }
-    .hero-lead {
-      font-size: clamp(16px, 2vw, 19px);
-      color: #dbe8e3;
-      max-width: 58ch;
-      margin: 0 0 28px;
-    }
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 20px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      padding: 13px 22px;
-      border-radius: 12px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary {
-      background: var(--gold);
-      color: var(--forest-deep);
-    }
-    .btn-primary:hover { background: var(--gold-soft); }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(250, 247, 239, 0.35);
-      color: var(--cream);
-    }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); border-color: var(--gold); }
-    .btn-dark {
-      background: var(--forest);
-      color: var(--cream);
-    }
-    .btn-dark:hover { background: var(--forest-mid); }
-    .btn-outline {
-      background: transparent;
-      border-color: var(--forest);
-      color: var(--forest);
-    }
-    .btn-outline:hover { background: rgba(20, 59, 51, 0.08); }
-
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 13px;
-      color: #b7ccc4;
-    }
-    .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
-
-    /* Pátio Circular animado pela rolagem */
-    .patio-stage {
-      display: grid;
-      place-items: center;
-      position: relative;
-    }
-    .patio-ring {
-      width: min(360px, 78vw);
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      position: relative;
-    }
-    .patio-ring::before {
-      content: "";
-      position: absolute;
-      inset: -12%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(234, 182, 89, 0.22) 0%, rgba(234, 182, 89, 0) 68%);
-      pointer-events: none;
-    }
-    .patio-svg {
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 22px 42px rgba(0, 0, 0, 0.38));
-      will-change: transform;
-    }
-    .patio-caption {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 12px;
-      color: #b9cec6;
-      letter-spacing: 0.02em;
-    }
-
-    /* Faixa de números reais */
-    .stats-strip {
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      padding: 22px 0;
-    }
-    .stat {
-      padding: 8px 12px;
-      border-left: 3px solid var(--gold);
-    }
-    .stat strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: clamp(24px, 3vw, 32px);
-      line-height: 1.1;
-      color: var(--forest);
-    }
-    .stat span {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Seções */
-    section.block {
-      padding: clamp(44px, 6vw, 76px) 0;
-    }
-    section.block.alt {
-      background: var(--paper);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .sec-head {
-      max-width: 68ch;
-      margin-bottom: 28px;
-    }
-    .sec-kicker {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--urucum);
-      margin-bottom: 8px;
-    }
-    .sec-head h2 {
-      font-family: var(--font-display);
-      font-size: clamp(26px, 3.6vw, 38px);
-      line-height: 1.15;
-      color: var(--forest);
-      margin: 0 0 10px;
-    }
-    .sec-head p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    /* Mini-navegador interativo (Demo real do CorBo) */
-    .browser-demo {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 18px 46px rgba(17, 42, 36, 0.1);
-    }
-    .browser-chrome {
-      background: var(--forest);
-      color: var(--cream);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .chrome-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .chrome-dots i {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-      background: rgba(250, 247, 239, 0.35);
-    }
-    .chrome-dots i:first-child { background: var(--urucum); }
-    .chrome-dots i:nth-child(2) { background: var(--gold); }
-    .chrome-dots i:nth-child(3) { background: var(--leaf); }
-    .chrome-badge {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--gold-soft);
-      background: rgba(255, 255, 255, 0.08);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .demo-body {
-      padding: clamp(18px, 3vw, 28px);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: 24px;
-      align-items: start;
-    }
-    .demo-search {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .demo-search input {
-      flex: 1;
-      min-width: 0;
-      padding: 12px 14px;
-      border: 1.5px solid var(--line);
-      border-radius: 10px;
-      font: 15px var(--font-sans);
-      background: #fff;
-      color: var(--ink);
-    }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .chip {
-      border: 1px solid var(--line);
-      background: var(--cream);
-      color: var(--forest);
-      font: 600 13px/1 var(--font-sans);
-      padding: 8px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .chip:hover, .chip[aria-pressed="true"] {
-      background: var(--forest);
-      color: var(--cream);
-      border-color: var(--forest);
-    }
-    .demo-note {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0;
-    }
-    .entry-card {
-      background: var(--cream);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px 20px;
-    }
-    .entry-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-    .entry-word {
-      font-family: var(--font-display);
-      font-size: 28px;
-      color: var(--forest);
-      margin: 0;
-    }
-    .entry-ipa {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .entry-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--sand);
-      color: var(--forest);
-    }
-    .entry-def {
-      margin: 8px 0 12px;
-      font-size: 16px;
-      font-weight: 500;
-    }
-    .entry-example {
-      background: var(--paper);
-      border-left: 3px solid var(--gold);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-    .entry-example mark {
-      background: rgba(234, 182, 89, 0.35);
-      color: inherit;
-      padding: 0 3px;
-      border-radius: 3px;
-    }
-    .entry-credit {
-      font-size: 12px;
-      color: var(--muted);
-      font-family: var(--font-mono);
-    }
-
-    /* Downloads */
-    .dl-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-    .dl-card {
-      background: var(--paper);
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .dl-card.featured {
-      border-color: var(--forest);
-      box-shadow: 0 12px 30px rgba(20, 59, 51, 0.12);
-    }
-    .dl-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .dl-card h3 {
-      margin: 0;
-      font-size: 20px;
-      color: var(--forest);
-    }
-    .pill-os {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--sand);
-      color: var(--forest);
-    }
-    .dl-card.featured .pill-os {
-      background: var(--forest);
-      color: var(--gold-soft);
-    }
-    .dl-card p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .dl-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 6px;
-    }
-    .dl-actions .btn { width: 100%; font-size: 14px; padding: 11px 14px; }
-
-    /* Passos + SmartScreen */
-    .install-box {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .step-card {
-      background: var(--cream);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .step-num {
-      display: inline-grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--forest);
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 10px;
-    }
-    .step-card h4 { margin: 0 0 6px; font-size: 16px; color: var(--forest); }
-    .step-card p { margin: 0; font-size: 14px; color: var(--muted); }
-
-    .integrity-bar {
-      margin-top: 20px;
-      background: var(--sand);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--urucum);
-      border-radius: 12px;
-      padding: 16px 18px;
-      font-size: 14px;
-    }
-    code {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      background: rgba(20, 59, 51, 0.08);
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
-
-    /* Features */
-    .feat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-    .feat {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-    .feat-icon {
-      display: inline-grid;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--forest);
-      color: var(--gold);
-      font-size: 18px;
-      margin-bottom: 12px;
-    }
-    .feat h3 { margin: 0 0 8px; font-size: 18px; color: var(--forest); }
-    .feat p { margin: 0; font-size: 14px; color: var(--muted); }
-
-    /* Governança */
-    .gov-banner {
-      background: var(--forest);
-      color: var(--cream);
-      border-radius: 22px;
-      padding: clamp(24px, 4vw, 40px);
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-      gap: 24px;
-      align-items: center;
-    }
-    .gov-banner h2 {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 3vw, 34px);
-      margin: 0 0 12px;
-      color: var(--gold-soft);
-    }
-    .gov-banner p { margin: 0 0 12px; color: #dbe8e3; font-size: 15px; }
-    .gov-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 10px;
-      font-size: 14px;
-    }
-    .gov-list li {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(234, 182, 89, 0.28);
-      border-radius: 10px;
-      padding: 10px 14px;
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 0 42px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 14px;
-      align-items: center;
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-
-    @media (max-width: 820px) {
-      .hero-grid, .demo-body, .gov-banner { grid-template-columns: 1fr; }
-      .patio-ring { width: min(240px, 66vw); }
-      .nav-links a.hide-sm { display: none; }
-    }
-  </style>
+  <meta property="og:image" content="assets/img/bussola/bussola_00.webp">
+  <link rel="canonical" href="https://renato0503.github.io/navegador-indigena/">
+  <link rel="icon" type="image/png" href="favicon.png" sizes="32x32">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preload" as="font" href="assets/fonts/fraunces-600.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/fonts/instrument-sans-400.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/bussola/bussola_00.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <script>
+    (function () {
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var desktop = window.matchMedia && window.matchMedia('(min-width: 901px) and (pointer: fine)').matches;
+      if (!reduced) document.documentElement.classList.add('vivo');
+      if (desktop && !reduced) document.documentElement.classList.add('pc-3d');
+    })();
+  </script>
 </head>
 <body>
-  <nav class="topbar" aria-label="Navegação principal">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#">
-        <img src="logo.svg" alt="" width="32" height="32">
-        <span>Navegador Indígena</span>
+  <a class="pular" href="#baixar" data-i18n="skip">Ir direto para o download</a>
+
+  <header class="topo" id="topo">
+    <div class="topo-in">
+      <a class="marca" href="#topo" aria-label="Navegador Indígena">
+        <img src="favicon.png" alt="" width="28" height="28">
+        <span class="marca-nome">Navegador Indígena</span>
       </a>
-      <div class="nav-links">
-        <a href="#experimentar" class="hide-sm" data-i18n="navTry">Experimentar</a>
-        <a href="#download" data-i18n="navDownload">Baixar</a>
-        <a href="#recursos" class="hide-sm" data-i18n="navFeatures">Offline</a>
-        <a href="#governanca" class="hide-sm" data-i18n="navGov">Governança</a>
-        <div class="lang-toggle" role="group" aria-label="Idioma da página">
-          <button type="button" id="btnPt" aria-pressed="true">PT</button>
-          <button type="button" id="btnEn" aria-pressed="false">EN</button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow" id="versionPill">v0.1.0 · Código aberto · Offline-first</div>
-        <h1 data-i18n-html="heroTitle">Navegue na web em <em>língua indígena</em>, mesmo sem internet.</h1>
-        <p class="hero-lead" data-i18n="heroLead">
-          Um navegador desktop gratuito e sem fins comerciais para escolas, comunidades e pesquisadores.
-          Começa pelo Bororo (bor) com dicionário, corpus paralelo e oficina escolar A4, já preparado para Terena (ter) e futuras línguas parceiras.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" id="heroDownload" href="https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.1.0-win-x64.exe">
-            <span data-i18n="ctaWin">Baixar para Windows (.exe)</span>
-          </a>
-          <a class="btn btn-ghost" href="#experimentar" data-i18n="ctaTry">Testar o dicionário agora</a>
-        </div>
-        <div class="hero-meta">
-          <span data-i18n="metaNoAdmin">✓ Sem senha de administrador</span>
-          <span data-i18n="metaLicense">✓ MIT + CorBo CC BY 4.0</span>
-          <span data-i18n="metaUsb">✓ Atualiza por pendrive (.nipack)</span>
-        </div>
-      </div>
-
-      <div class="patio-stage" aria-hidden="true">
-        <div class="patio-ring">
-          <img src="logo.svg" alt="" class="patio-svg" id="patioWheel">
-        </div>
-        <div class="patio-caption" data-i18n="patioCaption">Aldeia Circular · Pátio de Encontro (Boe Wadáru)</div>
-      </div>
+      <nav class="nav" aria-label="Seções">
+        <a href="#acervo" data-i18n="nav_corpus">Acervo</a>
+        <a href="#por-dentro" data-i18n="nav_inside">Por dentro</a>
+        <a href="#nipack" data-i18n="nav_nipack">Pendrive .nipack</a>
+        <a href="#baixar" class="nav-cta" data-i18n="nav_download">Baixar</a>
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">EN</button>
+      </nav>
     </div>
   </header>
 
-  <div class="stats-strip">
-    <div class="wrap stats-grid">
-      <div class="stat">
-        <strong>4.964</strong>
-        <span data-i18n="statEntries">verbetes Bororo (CorBo)</span>
-      </div>
-      <div class="stat">
-        <strong>20.037</strong>
-        <span data-i18n="statParallel">unidades paralelas reais</span>
-      </div>
-      <div class="stat">
-        <strong>28.625</strong>
-        <span data-i18n="statForms">formas únicas em Bororo</span>
-      </div>
-      <div class="stat">
-        <strong>1,77 ms</strong>
-        <span data-i18n="statSpeed">tempo médio de busca offline</span>
-      </div>
-      <div class="stat">
-        <strong>100%</strong>
-        <span data-i18n="statOffline">funciona sem internet na escola</span>
-      </div>
-    </div>
-  </div>
-
   <main>
-    <section class="block" id="experimentar">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="sec-kicker" data-i18n="tryKicker">Pátio de palavras · Amostra interativa</div>
-          <h2 data-i18n="tryTitle">Teste o dicionário Bororo antes mesmo de instalar</h2>
-          <p data-i18n="trySub">
-            Clique em um termo ou digite em Bororo, português ou inglês (ex.: adugo, onça, jaguar, bapera, aprender) para ver como o navegador exibe verbetes, IPA e exemplos reais do CorBo.
-          </p>
-        </div>
-
-        <div class="browser-demo">
-          <div class="browser-chrome">
-            <span class="chrome-dots"><i></i><i></i><i></i>&nbsp; Navegador Indígena · Boe Wadáru (bor)</span>
-            <span class="chrome-badge" data-i18n="demoBadge">Offline · CorBo CC BY 4.0</span>
-          </div>
-          <div class="demo-body">
-            <div>
-              <div class="demo-search">
-                <input id="demoInput" type="search" value="adugo" aria-label="Buscar no dicionário Bororo" placeholder="Digite adugo, bapera, jaguar, aprender…">
+    <!-- CENA 1 + 2: TRILHO STICKY DA BÚSSOLA-ALDEIA 3D (PC) / EMPILHADO LEVE (MOBILE) -->
+    <section class="trilho-bussola" id="acervo" aria-label="Apresentação e acervo">
+      <div class="palco-bussola">
+        <div class="bussola-grid">
+          <!-- Coluna de texto: alterna entre Hero (fase 0) e os 4 marcos do acervo (fases 1..4) no PC -->
+          <div class="bussola-texto">
+            <div class="camada-hero" data-fase="0">
+              <p class="eyebrow">
+                <span class="ponto-vivo" aria-hidden="true"></span>
+                <span class="js-version">v0.1.0</span> · MIT · OFFLINE-FIRST · BORORO &amp; TERENA
+              </p>
+              <h1 data-i18n="hero_title">A língua indígena no centro da tela. <em>Sem internet.</em></h1>
+              <p class="lead" data-i18n="hero_lead">
+                Navegador desktop gratuito para escolas, aldeias e pesquisa no Brasil. Dicionário, morfologia, corretor ortográfico e caderno A4 rodando direto no computador — em 1,77&nbsp;ms.
+              </p>
+              <div class="acoes">
+                <a class="btn-ouro js-exe-link" href="https://github.com/renato0503/navegador-indigena/releases/download/v0.1.0/NavegadorIndigena-0.1.0-win-x64.exe">
+                  <span data-i18n="cta_win">Baixar para Windows</span>
+                  <span class="btn-meta">(<span class="js-exe-size">117,5 MB</span>)</span>
+                </a>
+                <a class="btn-ghost" href="#baixar" data-i18n="cta_other">Portátil ZIP &amp; .nipack</a>
               </div>
-              <div class="chip-row" id="demoChips" role="group" aria-label="Palavras de exemplo">
-                <button type="button" class="chip" data-q="adugo" aria-pressed="true">adugo</button>
-                <button type="button" class="chip" data-q="bapera">bapera</button>
-                <button type="button" class="chip" data-q="bapera atugodo">bapera atugodo</button>
-                <button type="button" class="chip" data-q="joruduwawo">joruduwawo</button>
-                <button type="button" class="chip" data-q="emaru">emaru</button>
-                <button type="button" class="chip" data-q="bataru">bataru</button>
-                <button type="button" class="chip" data-q="pobo">pobo</button>
-                <button type="button" class="chip" data-q="jaguar">jaguar (EN)</button>
-              </div>
-              <p class="demo-note" data-i18n="demoNote">
-                Amostra com verbetes reais do CorBo. No aplicativo instalado, todos os 4.964 verbetes, 20.037 unidades paralelas, morfologia e oficina escolar ficam no seu computador sem internet.
+              <p class="nota-curta" data-i18n="hero_note">
+                Windows 10/11 (64 bits) · Instala sem senha de administrador · Nunca inventa palavras
               </p>
             </div>
 
-            <article class="entry-card" id="demoResult" aria-live="polite">
-              <div class="entry-top">
-                <h3 class="entry-word">adugo</h3>
-                <span class="entry-ipa">/aˈduɡo/</span>
-                <span class="entry-tag">CorBo #34 · S</span>
-              </div>
-              <p class="entry-def">onça pintada</p>
-              <div class="entry-example">
-                <strong>Boe Wadáru:</strong> Boere <mark>adugo</mark> bito.<br>
-                <strong>Português:</strong> Os Bororo matam a onça pintada.<br>
-                <small>Adugo Biri · Narrativas</small>
-              </div>
-              <div class="entry-credit">Fabrício Ferraz Gerardi · CorBo 0.11.0 · DOI 10.5281/zenodo.12110451 · CC BY 4.0</div>
-            </article>
+            <!-- 4 marcos editoriais reais (no PC entram um por vez enquanto a bússola gira em 3D; no mobile empilham limpos) -->
+            <div class="marcos-wrap" aria-label="Números reais do acervo offline">
+              <article class="marco" data-fase="1">
+                <p class="marco-tag">CORBO v0.11.0 · CC BY 4.0</p>
+                <p class="marco-num">4.964</p>
+                <h2 data-i18n="m1_t">verbetes Bororo embarcados no aplicativo.</h2>
+                <p data-i18n="m1_d">Transcrição fonética IPA, classe gramatical, morfologia e busca bidirecional Português ↔ Bororo e Inglês ↔ Bororo.</p>
+              </article>
+
+              <article class="marco" data-fase="2">
+                <p class="marco-tag" data-i18n="m2_tag">CORPUS PARALELO · ESCOLAR PRIMEIRO</p>
+                <p class="marco-num">20.037</p>
+                <h2 data-i18n="m2_t">frases reais para aprender em contexto.</h2>
+                <p data-i18n="m2_d">Textos escolares e documentais aparecem sempre antes de qualquer outro domínio, com referência de coleção.</p>
+              </article>
+
+              <article class="marco" data-fase="3">
+                <p class="marco-tag">HUNSPELL LOCAL · 127.0.0.1</p>
+                <p class="marco-num">26.676</p>
+                <h2 data-i18n="m3_t">formas no corretor ortográfico offline.</h2>
+                <p data-i18n="m3_d">Servido localmente sem acesso à rede, acompanhado de teclado virtual e teclado aberto Keyman (MIT) para o alfabeto Bororo.</p>
+              </article>
+
+              <article class="marco" data-fase="4">
+                <p class="marco-tag" data-i18n="m4_tag">BENCHMARK REAL · SEM NUVEM</p>
+                <p class="marco-num">1,77<span class="unid">ms</span></p>
+                <h2 data-i18n="m4_t">para buscar qualquer palavra sem Wi-Fi.</h2>
+                <p data-i18n="m4_d">Consome ~81&nbsp;MB de memória em uso normal e mantém política CSP estrita: nenhuma consulta do aluno sai do computador.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Palco do objeto 3D: imagem estática leve no HTML (mobile/no-JS) + canvas 24 frames no PC -->
+          <div class="bussola-palco">
+            <div class="halo-ouro" aria-hidden="true"></div>
+            <img class="bussola-img" id="bussolaStatic" src="assets/img/bussola/bussola_00.webp" alt="Bússola-Aldeia 3D do Navegador Indígena em madeira escura e 12 setores de latão" width="760" height="771" fetchpriority="high">
+            <canvas
+              class="bussola-canvas"
+              id="bussolaCanvas"
+              width="760"
+              height="771"
+              aria-hidden="true"
+            ></canvas>
+            <div class="progresso-pc" aria-hidden="true">
+              <span class="progresso-label">01 / 05</span>
+              <span class="progresso-trilha"><span class="progresso-barra" id="bussolaBarra"></span></span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="block alt" id="download">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="sec-kicker" data-i18n="dlKicker">Download oficial</div>
-          <h2 data-i18n="dlTitle">Baixe para o seu computador ou leve no pendrive</h2>
-          <p data-i18n="dlSub">
-            Instalação limpa por usuário no Windows (sem exigir senha de administrador) e versão portátil em ZIP pronta para laboratórios escolares.
+    <!-- CENA 3: POR DENTRO DA TELA (FUNDO PAPEL-ALGODÃO CLARO — DEMO REAL COM VERBETES ATESTADOS CORBO) -->
+    <section class="faixa-papel" id="por-dentro">
+      <div class="container">
+        <div class="dentro-grid">
+          <div class="dentro-copy">
+            <p class="eyebrow-escuro" data-i18n="inside_eyebrow">GOVERNANÇA LINGUÍSTICA · CLPI / FPIC</p>
+            <h2 class="titulo-secao" data-i18n="inside_title">Nunca inventa <em>língua indígena.</em></h2>
+            <p class="corpo-escuro" data-i18n="inside_p1">
+              Tradução automática costuma fabricar palavras que não existem em línguas indígenas. No Navegador Indígena, cada forma sugerida vem de um verbete atestado do <strong>CorBo</strong> com número de registro, fonética IPA e frases reais.
+            </p>
+            <ul class="regras-lista">
+              <li data-i18n="rule_1"><strong>Interface honesta:</strong> rótulos em Bororo e Terena só entram depois de revisados por falantes.</li>
+              <li data-i18n="rule_2"><strong>Obra restrita bloqueada:</strong> materiais sem licença para índice derivado ficam fora na raiz.</li>
+              <li data-i18n="rule_3"><strong>Voz sempre rotulada:</strong> gravação humana tem prioridade; voz sintética aparece marcada como experimental.</li>
+            </ul>
+          </div>
+
+          <div class="janela-app" aria-label="Demonstração interativa de verbetes reais do CorBo">
+            <div class="janela-barra">
+              <div class="janela-bolas" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="janela-url">
+                <span class="url-selo">OFFLINE</span>
+                <span class="url-texto" id="demoUrl">bor://dicionario/bataru</span>
+              </div>
+              <span class="url-ms">1,77 ms</span>
+            </div>
+
+            <div class="janela-corpo">
+              <div class="palavras-tabs" role="tablist" aria-label="Escolha um verbete real do CorBo">
+                <button type="button" class="palavra-tab ativo" data-word="bataru" role="tab" aria-selected="true">bataru <span>#639</span></button>
+                <button type="button" class="palavra-tab" data-word="boe" role="tab" aria-selected="false">boe <span>#844</span></button>
+                <button type="button" class="palavra-tab" data-word="bororo" role="tab" aria-selected="false">bororo <span>#1077</span></button>
+                <button type="button" class="palavra-tab" data-word="pobo" role="tab" aria-selected="false">pobo <span>#4175</span></button>
+              </div>
+
+              <div class="verbete-box" id="verbeteBox">
+                <div class="verbete-topo">
+                  <div>
+                    <h3 class="verbete-palavra" id="vWord">bataru</h3>
+                    <p class="verbete-meta">
+                      <span class="ipa" id="vIpa">/bataɾu/</span>
+                      <span class="pos" id="vPos">LEX</span>
+                      <span class="corbo-id" id="vId">CorBo #639</span>
+                    </p>
+                  </div>
+                  <span class="selo-atestado" data-i18n="attested_badge">Atestado · CorBo</span>
+                </div>
+
+                <p class="verbete-def" id="vDef">palavra, fala, linguagem, idioma, verbo</p>
+
+                <div class="verbete-exemplos">
+                  <p class="ex-label" id="vExLabel" data-i18n="ex_label">Exemplo escolar / documental</p>
+                  <blockquote class="ex-frase">
+                    <p class="ex-bor" id="vExBor">Ica, icare makore, icare batarure.</p>
+                    <p class="ex-pt" id="vExPt">Então ele já fala, conversa.</p>
+                    <footer class="ex-fonte" id="vExSrc">Boe Ero · escolar · BOR-CORBO-BOE-01-007</footer>
+                  </blockquote>
+                </div>
+              </div>
+
+              <div class="teclado-faixa" aria-hidden="true">
+                <span>á</span><span>é</span><span>í</span><span>ó</span><span>ú</span><span>w</span><span>k</span><span>r</span><span>j</span>
+                <span class="teclado-tag">Hunspell bor · 26.676</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA 4: TRILHO STICKY DO PENDRIVE .NIPACK (PC 3D 18 FRAMES / MOBILE 1 FRAME 19 KB) -->
+    <section class="trilho-pendrive" id="nipack" aria-label="Distribuição offline por pendrive .nipack">
+      <div class="palco-pendrive">
+        <div class="container pendrive-grid">
+          <div class="pendrive-vis">
+            <img class="pendrive-img" id="pendriveStatic" src="assets/img/pendrive/pendrive_10.webp" alt="Pendrive 3D em madeira e latão com o pacote .nipack do Navegador Indígena" width="820" height="326" loading="lazy">
+            <canvas
+              class="pendrive-canvas"
+              id="pendriveCanvas"
+              width="820"
+              height="326"
+              aria-hidden="true"
+            ></canvas>
+            <p class="pendrive-legenda">
+              <span>bor.nipack</span> · <span class="js-nipack-size">1,4 MB</span> · SHA-256
+            </p>
+          </div>
+
+          <div class="pendrive-texto">
+            <p class="eyebrow-escuro" data-i18n="usb_eyebrow">FEITO PARA ESCOLAS SEM SINAL</p>
+            <h2 class="titulo-secao" data-i18n="usb_title">Cabe num pendrive. <em>Atualiza sem Wi-Fi.</em></h2>
+
+            <dl class="fatos-linha">
+              <div class="fato-item" data-pfase="0">
+                <dt data-i18n="usb_1_t">Pacote .nipack (1,4 MB)</dt>
+                <dd data-i18n="usb_1_d">Dicionário, frases paralelas, trilhas e corretor empacotados num único arquivo. O navegador confere o hash SHA-256 e instala sem internet.</dd>
+              </div>
+              <div class="fato-item" data-pfase="1">
+                <dt data-i18n="usb_2_t">Instalação sem administrador</dt>
+                <dd data-i18n="usb_2_d">O instalador Windows (117,5 MB) instala na pasta do usuário, sem pedir permissão de TI. Há também versão portátil ZIP para rodar direto do pendrive.</dd>
+              </div>
+              <div class="fato-item" data-pfase="2">
+                <dt data-i18n="usb_3_t">Oficina escolar em PDF A4 + Teclado Keyman</dt>
+                <dd data-i18n="usb_3_d">2.107 frases anotadas em trilhas por faixa etária, caderno local que imprime em folha A4 e teclado aberto Keyman (MIT) para Windows, Linux, macOS e celular.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENA 5: BAIXAR E TESTAR (FUNDO FLORESTA ESCURO — TABELA LIMPA, ZERO CARDS GENÉRICOS) -->
+    <section class="faixa-baixar" id="baixar">
+      <div class="container">
+        <div class="baixar-cabecalho">
+          <div>
+            <p class="eyebrow"><span class="js-version">v0.1.0</span> · GITHUB RELEASES</p>
+            <h2 class="titulo-claro" data-i18n="dl_title">Baixe e teste agora.</h2>
+          </div>
+          <p class="baixar-sub" data-i18n="dl_sub">
+            Gratuito, código aberto (MIT) e sem rastreamento. Escolha o formato ideal para o seu computador ou escola.
           </p>
         </div>
 
-        <div class="dl-grid">
-          <article class="dl-card" id="card-win">
-            <div class="dl-head">
-              <h3>Windows</h3>
-              <span class="pill-os" id="badge-win">64 bits</span>
+        <div class="lista-arquivos" role="list">
+          <div class="arquivo-linha destaque" role="listitem">
+            <div class="arquivo-info">
+              <p class="arquivo-nome">
+                <span data-i18n="dl_exe_t">Instalador Windows 10/11 (64 bits)</span>
+                <span class="tag-rec" data-i18n="dl_rec">Recomendado</span>
+              </p>
+              <p class="arquivo-desc" data-i18n="dl_exe_d">Instalação por usuário (sem senha de administrador), atalho no menu Iniciar e atualização opcional.</p>
             </div>
-            <p data-i18n="winDesc">Instalador NSIS por usuário (não exige administrador) ou versão portátil em ZIP para rodar direto de uma pasta ou pendrive.</p>
-            <div class="dl-actions">
-              <a class="btn btn-dark" id="dl-win-nsis" href="https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.1.0-win-x64.exe" data-i18n="winExe">Instalador Windows (.exe)</a>
-              <a class="btn btn-outline" id="dl-win-zip" href="https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.1.0-win-x64.zip" data-i18n="winZip">Versão portátil (.zip)</a>
+            <div class="arquivo-acao">
+              <span class="arquivo-tam js-exe-size">117,5 MB</span>
+              <a class="btn-ouro js-exe-link" href="https://github.com/renato0503/navegador-indigena/releases/download/v0.1.0/NavegadorIndigena-0.1.0-win-x64.exe" data-i18n="dl_btn">Baixar .exe</a>
             </div>
-          </article>
-
-          <article class="dl-card" id="card-nipack">
-            <div class="dl-head">
-              <h3>Pacote Offline</h3>
-              <span class="pill-os">.nipack</span>
-            </div>
-            <p data-i18n="nipackDesc">Atualize dicionários em escolas sem internet: leve o arquivo no pendrive e importe em Configurações → Pacotes de idioma.</p>
-            <div class="dl-actions">
-              <a class="btn btn-dark" id="dl-bor-nipack" href="https://github.com/renato0503/navegador-indigena/releases/latest/download/bor.nipack" data-i18n="nipackBtn">Baixar bor.nipack (1,4 MB)</a>
-              <a class="btn btn-outline" id="dl-sha" href="https://github.com/renato0503/navegador-indigena/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
-            </div>
-          </article>
-
-          <article class="dl-card" id="card-linux">
-            <div class="dl-head">
-              <h3>Linux &amp; macOS</h3>
-              <span class="pill-os" id="badge-other">AppImage · .deb · .dmg</span>
-            </div>
-            <p data-i18n="otherDesc">Empacotamento pronto no pipeline de release (AppImage e .deb para laboratórios Linux; .dmg Apple Silicon e Intel no macOS).</p>
-            <div class="dl-actions">
-              <a class="btn btn-outline" id="dl-releases" href="https://github.com/renato0503/navegador-indigena/releases" data-i18n="allReleases">Ver todas as versões no GitHub</a>
-            </div>
-          </article>
-        </div>
-
-        <div class="install-box">
-          <div class="step-card">
-            <span class="step-num">1</span>
-            <h4 data-i18n="step1Title">Baixe o instalador .exe</h4>
-            <p data-i18n="step1Desc">Não precisa ser administrador do computador. Seus favoritos, caderno e pacotes ficam salvos na sua conta.</p>
           </div>
-          <div class="step-card">
-            <span class="step-num">2</span>
-            <h4 data-i18n="step2Title">Avise ao Windows SmartScreen</h4>
-            <p data-i18n="step2Desc">Como ainda não temos certificado comercial, o Windows pode exibir alerta inicial: clique em <strong>Mais informações → Executar assim mesmo</strong>.</p>
+
+          <div class="arquivo-linha" role="listitem">
+            <div class="arquivo-info">
+              <p class="arquivo-nome" data-i18n="dl_zip_t">Versão portátil Windows (.zip)</p>
+              <p class="arquivo-desc" data-i18n="dl_zip_d">Extraia em qualquer pasta ou pendrive e abra sem instalar nada no sistema.</p>
+            </div>
+            <div class="arquivo-acao">
+              <span class="arquivo-tam js-zip-size">148,2 MB</span>
+              <a class="btn-borda js-zip-link" href="https://github.com/renato0503/navegador-indigena/releases/download/v0.1.0/NavegadorIndigena-0.1.0-win-x64.zip" data-i18n="dl_btn_zip">Baixar .zip</a>
+            </div>
           </div>
-          <div class="step-card">
-            <span class="step-num">3</span>
-            <h4 data-i18n="step3Title">Teste offline e mande feedback</h4>
-            <p data-i18n="step3Desc">Abra o dicionário, a oficina escolar A4 ou troque entre PT e EN. Sugestões e bugs podem ser enviados nas Issues do GitHub.</p>
+
+          <div class="arquivo-linha" role="listitem">
+            <div class="arquivo-info">
+              <p class="arquivo-nome" data-i18n="dl_pack_t">Pacote offline Bororo (bor.nipack)</p>
+              <p class="arquivo-desc" data-i18n="dl_pack_d">Para atualizar escolas sem internet: leve no pendrive e importe em Configurações → Pacotes.</p>
+            </div>
+            <div class="arquivo-acao">
+              <span class="arquivo-tam js-nipack-size">1,4 MB</span>
+              <a class="btn-borda js-nipack-link" href="https://github.com/renato0503/navegador-indigena/releases/download/v0.1.0/bor.nipack" data-i18n="dl_btn_pack">Baixar .nipack</a>
+            </div>
+          </div>
+
+          <div class="arquivo-linha" role="listitem">
+            <div class="arquivo-info">
+              <p class="arquivo-nome" data-i18n="dl_sha_t">Somas SHA-256 &amp; todas as versões</p>
+              <p class="arquivo-desc" data-i18n="dl_sha_d">Verifique a integridade dos arquivos baixados ou acompanhe novas releases (Linux e macOS em construção).</p>
+            </div>
+            <div class="arquivo-acao">
+              <a class="link-mono js-sha-link" href="https://github.com/renato0503/navegador-indigena/releases/download/v0.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a>
+              <a class="link-mono" href="https://github.com/renato0503/navegador-indigena/releases" data-i18n="dl_all">Todas as releases →</a>
+            </div>
           </div>
         </div>
 
-        <div class="integrity-bar">
-          <strong data-i18n="shaLabel">Conferência de integridade (PowerShell):</strong>
-          <code>Get-FileHash .\NavegadorIndigena-0.1.0-win-x64.exe -Algorithm SHA256</code>
-          <span data-i18n="shaTail"> — compare o código gerado com o arquivo SHA256SUMS.txt da mesma release.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="recursos">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="sec-kicker" data-i18n="featKicker">Feito para a realidade escolar</div>
-          <h2 data-i18n="featTitle">Tudo o que o navegador entrega sem depender de internet</h2>
-        </div>
-        <div class="feat-grid">
-          <article class="feat">
-            <div class="feat-icon" aria-hidden="true">▤</div>
-            <h3 data-i18n="f1Title">Dicionário, morfologia e exemplos</h3>
-            <p data-i18n="f1Desc">Busca instantânea (1,77 ms) com lemas, autocompletar e até 5 exemplos reais do corpus CorBo priorizando textos escolares e documentais.</p>
-          </article>
-          <article class="feat">
-            <div class="feat-icon" aria-hidden="true">⇄</div>
-            <h3 data-i18n="f2Title">Tradução assistida honesta</h3>
-            <p data-i18n="f2Desc">Encontra frases semelhantes no corpus paralelo e exibe a glosa palavra a palavra como apoio lexical — nunca inventa traduções automáticas.</p>
-          </article>
-          <article class="feat">
-            <div class="feat-icon" aria-hidden="true">✎</div>
-            <h3 data-i18n="f3Title">Oficina escolar e folha A4</h3>
-            <p data-i18n="f3Desc">Trilhas progressivas do CorBo, atividades por faixa etária, caderno de escrita salvo no PC e impressão/PDF A4 em branco ou preenchido.</p>
-          </article>
-          <article class="feat">
-            <div class="feat-icon" aria-hidden="true">⌨</div>
-            <h3 data-i18n="f4Title">Teclado, corretor e voz opcional</h3>
-            <p data-i18n="f4Desc">Teclado virtual + pacote aberto Keyman (MIT), corretor Hunspell Bororo local (127.0.0.1) e serviço opcional de voz priorizando gravações humanas.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="block alt" id="governanca">
-      <div class="wrap">
-        <div class="gov-banner">
-          <div>
-            <h2 data-i18n="govTitle">Soberania de dados e governança comunitária</h2>
-            <p data-i18n="govP1">
-              O Navegador Indígena segue os princípios CLPI/FPIC (Consentimento Livre, Prévio e Informado) e CARE. A decisão da comunidade vem antes de qualquer recurso técnico.
-            </p>
-            <p data-i18n="govP2">
-              Coordenado por Renato Rosa com dados públicos do CorBo (Fabrício Ferraz Gerardi · DOI 10.5281/zenodo.12110451 · CC BY 4.0) e código aberto sob licença MIT.
-            </p>
+        <div class="passos-instalar">
+          <div class="passo">
+            <span class="passo-n">01</span>
+            <p data-i18n="step_1"><strong>Baixe o instalador</strong> (<code>.exe</code>) ou o pacote portátil (<code>.zip</code>) acima.</p>
           </div>
-          <ul class="gov-list">
-            <li data-i18n="govL1">Zero invenção: rótulos da interface em Bororo e Terena só entram após revisão de falantes nativos.</li>
-            <li data-i18n="govL2">Licenças respeitadas: obras restritas (como Pão Kurirewu Bataru, CC BY-NC-ND) ficam isoladas e bloqueadas por testes.</li>
-            <li data-i18n="govL3">Segurança Electron: abas externas em sandbox, CSP sem rede na interface local e hashes SHA-256 em todo pacote.</li>
-          </ul>
+          <div class="passo">
+            <span class="passo-n">02</span>
+            <p data-i18n="step_2"><strong>Aviso do Windows SmartScreen:</strong> como ainda é um projeto aberto sem certificado comercial, clique em <em>Mais informações → Executar assim mesmo</em>.</p>
+          </div>
+          <div class="passo">
+            <span class="passo-n">03</span>
+            <p data-i18n="step_3"><strong>Use offline na hora:</strong> o pacote Bororo já vem embutido. Para testar com voz opcional, confira o guia no repositório.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <span data-i18n="footerCredit">Navegador Indígena · Projeto sem fins comerciais · MIT + CorBo CC BY 4.0</span>
-      <div class="footer-links">
+  <footer class="rodape">
+    <div class="container rodape-in">
+      <div>
+        <p class="rodape-marca">Navegador Indígena</p>
+        <p class="rodape-cred" data-i18n="footer_cred">
+          Código aberto sob licença MIT. Dados Bororo do CorBo v0.11.0 (Fabrício Ferraz Gerardi · CC BY 4.0 · DOI 10.5281/zenodo.12110451). Base preparada para Terena (ter) e voz experimental para 5 línguas.
+        </p>
+      </div>
+      <div class="rodape-links">
         <a href="https://github.com/renato0503/navegador-indigena">GitHub</a>
-        <a href="https://github.com/renato0503/navegador-indigena/releases">Releases</a>
-        <a href="https://github.com/renato0503/navegador-indigena/issues" data-i18n="footerIssues">Enviar feedback</a>
+        <a href="https://github.com/renato0503/navegador-indigena/blob/main/README.md">Português</a>
+        <a href="https://github.com/renato0503/navegador-indigena/blob/main/README.en.md">English</a>
+        <a href="https://github.com/renato0503/navegador-indigena/blob/main/README.bor.md">Bororo (bor)</a>
+        <a href="https://github.com/renato0503/navegador-indigena/blob/main/README.ter.md">Terena (ter)</a>
         <a href="https://doi.org/10.5281/zenodo.12110451">CorBo DOI</a>
       </div>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const repo = 'renato0503/navegador-indigena';
-      let uiLang = 'pt';
-
-      const I18N = {
-        pt: {
-          navTry: 'Experimentar', navDownload: 'Baixar', navFeatures: 'Offline', navGov: 'Governança',
-          heroTitle: 'Navegue na web em <em>língua indígena</em>, mesmo sem internet.',
-          heroLead: 'Um navegador desktop gratuito e sem fins comerciais para escolas, comunidades e pesquisadores. Começa pelo Bororo (bor) com dicionário, corpus paralelo e oficina escolar A4, já preparado para Terena (ter) e futuras línguas parceiras.',
-          ctaWin: 'Baixar para Windows (.exe)', ctaTry: 'Testar o dicionário agora',
-          metaNoAdmin: '✓ Sem senha de administrador', metaLicense: '✓ MIT + CorBo CC BY 4.0', metaUsb: '✓ Atualiza por pendrive (.nipack)',
-          patioCaption: 'Aldeia Circular · Pátio de Encontro (Boe Wadáru)',
-          statEntries: 'verbetes Bororo (CorBo)', statParallel: 'unidades paralelas reais', statForms: 'formas únicas em Bororo',
-          statSpeed: 'tempo médio de busca offline', statOffline: 'funciona sem internet na escola',
-          tryKicker: 'Pátio de palavras · Amostra interativa', tryTitle: 'Teste o dicionário Bororo antes mesmo de instalar',
-          trySub: 'Clique em um termo ou digite em Bororo, português ou inglês (ex.: adugo, onça, jaguar, bapera, aprender) para ver como o navegador exibe verbetes, IPA e exemplos reais do CorBo.',
-          demoBadge: 'Offline · CorBo CC BY 4.0',
-          demoNote: 'Amostra com verbetes reais do CorBo. No aplicativo instalado, todos os 4.964 verbetes, 20.037 unidades paralelas, morfologia e oficina escolar ficam no seu computador sem internet.',
-          dlKicker: 'Download oficial', dlTitle: 'Baixe para o seu computador ou leve no pendrive',
-          dlSub: 'Instalação limpa por usuário no Windows (sem exigir senha de administrador) e versão portátil em ZIP pronta para laboratórios escolares.',
-          winDesc: 'Instalador NSIS por usuário (não exige administrador) ou versão portátil em ZIP para rodar direto de uma pasta ou pendrive.',
-          winExe: 'Instalador Windows (.exe)', winZip: 'Versão portátil (.zip)',
-          nipackDesc: 'Atualize dicionários em escolas sem internet: leve o arquivo no pendrive e importe em Configurações → Pacotes de idioma.',
-          nipackBtn: 'Baixar bor.nipack (1,4 MB)',
-          otherDesc: 'Empacotamento pronto no pipeline de release (AppImage e .deb para laboratórios Linux; .dmg Apple Silicon e Intel no macOS).',
-          allReleases: 'Ver todas as versões no GitHub',
-          step1Title: 'Baixe o instalador .exe', step1Desc: 'Não precisa ser administrador do computador. Seus favoritos, caderno e pacotes ficam salvos na sua conta.',
-          step2Title: 'Avise ao Windows SmartScreen', step2Desc: 'Como ainda não temos certificado comercial, o Windows pode exibir alerta inicial: clique em Mais informações → Executar assim mesmo.',
-          step3Title: 'Teste offline e mande feedback', step3Desc: 'Abra o dicionário, a oficina escolar A4 ou troque entre PT e EN. Sugestões e bugs podem ser enviados nas Issues do GitHub.',
-          shaLabel: 'Conferência de integridade (PowerShell):', shaTail: ' — compare o código gerado com o arquivo SHA256SUMS.txt da mesma release.',
-          featKicker: 'Feito para a realidade escolar', featTitle: 'Tudo o que o navegador entrega sem depender de internet',
-          f1Title: 'Dicionário, morfologia e exemplos', f1Desc: 'Busca instantânea (1,77 ms) com lemas, autocompletar e até 5 exemplos reais do corpus CorBo priorizando textos escolares e documentais.',
-          f2Title: 'Tradução assistida honesta', f2Desc: 'Encontra frases semelhantes no corpus paralelo e exibe a glosa palavra a palavra como apoio lexical — nunca inventa traduções automáticas.',
-          f3Title: 'Oficina escolar e folha A4', f3Desc: 'Trilhas progressivas do CorBo, atividades por faixa etária, caderno de escrita salvo no PC e impressão/PDF A4 em branco ou preenchido.',
-          f4Title: 'Teclado, corretor e voz opcional', f4Desc: 'Teclado virtual + pacote aberto Keyman (MIT), corretor Hunspell Bororo local (127.0.0.1) e serviço opcional de voz priorizando gravações humanas.',
-          govTitle: 'Soberania de dados e governança comunitária',
-          govP1: 'O Navegador Indígena segue os princípios CLPI/FPIC (Consentimento Livre, Prévio e Informado) e CARE. A decisão da comunidade vem antes de qualquer recurso técnico.',
-          govP2: 'Coordenado por Renato Rosa com dados públicos do CorBo (Fabrício Ferraz Gerardi · DOI 10.5281/zenodo.12110451 · CC BY 4.0) e código aberto sob licença MIT.',
-          govL1: 'Zero invenção: rótulos da interface em Bororo e Terena só entram após revisão de falantes nativos.',
-          govL2: 'Licenças respeitadas: obras restritas (como Pão Kurirewu Bataru, CC BY-NC-ND) ficam isoladas e bloqueadas por testes.',
-          govL3: 'Segurança Electron: abas externas em sandbox, CSP sem rede na interface local e hashes SHA-256 em todo pacote.',
-          footerCredit: 'Navegador Indígena · Projeto sem fins comerciais · MIT + CorBo CC BY 4.0',
-          footerIssues: 'Enviar feedback'
-        },
-        en: {
-          navTry: 'Try it', navDownload: 'Download', navFeatures: 'Offline', navGov: 'Governance',
-          heroTitle: 'Browse the web in an <em>Indigenous language</em>, even offline.',
-          heroLead: 'A free, open-source, non-commercial desktop browser for schools, communities and researchers. Starts with Bororo (bor) — dictionary, parallel corpus and A4 school workshop — and prepares the ground for Terena (ter) and partner languages.',
-          ctaWin: 'Download for Windows (.exe)', ctaTry: 'Try the dictionary now',
-          metaNoAdmin: '✓ No admin password needed', metaLicense: '✓ MIT + CorBo CC BY 4.0', metaUsb: '✓ USB offline updates (.nipack)',
-          patioCaption: 'Circular Village · Central Courtyard (Boe Wadáru)',
-          statEntries: 'Bororo dictionary entries (CorBo)', statParallel: 'real parallel corpus units', statForms: 'unique Bororo forms',
-          statSpeed: 'average offline lookup time', statOffline: 'works without internet at school',
-          tryKicker: 'Word courtyard · Interactive preview', tryTitle: 'Try the Bororo dictionary before you install',
-          trySub: 'Click a word or type in Bororo, Portuguese or English (e.g. adugo, jaguar, bapera, book, learn) to see how the browser displays entries, IPA and real CorBo examples.',
-          demoBadge: 'Offline · CorBo CC BY 4.0',
-          demoNote: 'Sample with real CorBo entries. The installed desktop app ships all 4,964 entries, 20,037 parallel units, morphology and school workshop 100% offline.',
-          dlKicker: 'Official download', dlTitle: 'Install on your computer or carry on a USB drive',
-          dlSub: 'Clean per-user Windows installer (no administrator rights needed) plus portable ZIP ready for school labs.',
-          winDesc: 'Per-user NSIS installer (no admin required) or portable ZIP archive to run straight from a folder or USB drive.',
-          winExe: 'Windows Installer (.exe)', winZip: 'Portable version (.zip)',
-          nipackDesc: 'Update dictionaries in offline schools: copy the .nipack file onto a USB drive and import it in Settings → Language packs.',
-          nipackBtn: 'Download bor.nipack (1.4 MB)',
-          otherDesc: 'Multi-OS release pipeline ready for Linux (AppImage and .deb) and macOS (.dmg for Apple Silicon and Intel).',
-          allReleases: 'View all releases on GitHub',
-          step1Title: 'Download the .exe installer', step1Desc: 'No admin password needed. Your bookmarks, notebook and language packs stay safely in your user profile.',
-          step2Title: 'First-run Windows SmartScreen', step2Desc: 'While the project has no commercial signing certificate yet, click More info → Run anyway after checking SHA256SUMS.txt.',
-          step3Title: 'Test offline and send feedback', step3Desc: 'Try the dictionary, A4 school workshop or switch between PT and EN. Share ideas or bug reports on GitHub Issues.',
-          shaLabel: 'Verify integrity (PowerShell):', shaTail: ' — match the hash against SHA256SUMS.txt from the same release.',
-          featKicker: 'Built for real classrooms', featTitle: 'Everything the browser delivers without internet',
-          f1Title: 'Dictionary, morphology & examples', f1Desc: 'Instant lookup (1.77 ms) with lemmas, autocomplete and up to 5 real CorBo parallel sentences prioritizing school and documentary texts.',
-          f2Title: 'Honest assisted translation', f2Desc: 'Finds similar parallel sentences and shows word-by-word dictionary glosses — never invents neural machine translations.',
-          f3Title: 'School workshop & A4 worksheets', f3Desc: 'Progressive CorBo learning paths, age-grouped activities, local notebook and blank/filled A4 PDF export.',
-          f4Title: 'Keyboard, spellcheck & optional voice', f4Desc: 'Virtual keyboard + open MIT Keyman package, local Bororo Hunspell dictionary (127.0.0.1) and optional voice prioritizing human recordings.',
-          govTitle: 'Data sovereignty & community governance',
-          govP1: 'Navegador Indígena follows FPIC/CLPI (Free, Prior and Informed Consent) and CARE principles. Community decisions always come before engineering convenience.',
-          govP2: 'Coordinated by Renato Rosa with public CorBo data (Fabrício Ferraz Gerardi · DOI 10.5281/zenodo.12110451 · CC BY 4.0) and MIT-licensed software.',
-          govL1: 'Zero invention: Indigenous UI labels are only published after review by native speakers.',
-          govL2: 'Licenses enforced: restricted works (such as Pão Kurirewu Bataru, CC BY-NC-ND) are strictly excluded and verified by tests.',
-          govL3: 'Electron security: sandboxed web tabs, zero-network CSP on local UI and SHA-256 verification on every pack.',
-          footerCredit: 'Navegador Indígena · Non-commercial open-source project · MIT + CorBo CC BY 4.0',
-          footerIssues: 'Send feedback'
-        }
-      };
-
-      // Amostra de verbetes reais do CorBo (CC BY 4.0) para demonstração interativa
-      const SAMPLE = [
-        { word: 'adugo', id: '34', ipa: 'aˈduɡo', pos: 'S', pt: 'onça pintada', en: 'jaguar', keys: ['adugo', 'onca', 'onça', 'jaguar'], bo: 'Boere adugo bito.', exPt: 'Os Bororo matam a onça pintada.', col: 'Adugo Biri · Narrativas' },
-        { word: 'bapera', id: '564', ipa: 'baˈpɛɾa', pos: 'S', pt: 'papel, livro, caderno', en: 'paper, book, notebook', keys: ['bapera', 'papel', 'livro', 'caderno', 'book', 'paper', 'notebook'], bo: 'Bapera atugodo.', exPt: 'Escrever no papel / caderno.', col: 'CorBo #564 · Uso escolar' },
-        { word: 'bapera atugodo', id: '566', ipa: 'baˈpɛɾa atuˈɡodo', pos: 'V', pt: 'escrever no papel; escrever, pintar, desenhar', en: 'write on paper; write, paint, draw', keys: ['bapera atugodo', 'atugodo', 'escrever', 'write', 'desenhar', 'oficina'], bo: 'ESCREVER · BAPERA ATUGODO', exPt: 'Título das atividades de escrita (9–10 anos) no portal Boe Eno Moto.', col: 'CorBo #566 · Boe Eno Moto' },
-        { word: 'joruduwawo', id: '2280', ipa: 'dʒoɾuduˈwawo', pos: 'S/V', pt: 'sabedoria, saber, aprender, conhecer', en: 'wisdom, know, learn', keys: ['joruduwawo', 'aprender', 'saber', 'sabedoria', 'learn', 'wisdom'], bo: 'Joruduwawo (aprender e conhecer).', exPt: 'Forma registrada no CorBo para aprender e sabedoria.', col: 'CorBo #2280 · Escolar' },
-        { word: 'emaru', id: '1346', ipa: 'eˈmaɾu', pos: 'V', pt: 'procurar, verificar, explorar, investigar', en: 'search, look up, explore', keys: ['emaru', 'iemaru', 'procurar', 'buscar', 'search', 'explore'], bo: 'Emaru / iemaru — procurar, explorar.', exPt: 'Verbete CorBo proposto para busca no navegador.', col: 'CorBo #1346 · Documental' },
-        { word: 'bataru', id: '639', ipa: 'baˈtaɾu', pos: 'S', pt: 'palavra, fala, linguagem, idioma', en: 'word, speech, language', keys: ['bataru', 'palavra', 'fala', 'idioma', 'lingua', 'língua', 'word', 'language'], bo: 'Boe bataru — língua/fala Bororo.', exPt: 'Verbete central para palavra e idioma no CorBo.', col: 'CorBo #639 · Documental' },
-        { word: 'pobo', id: '4176', ipa: 'ˈpobo', pos: 'S', pt: 'água, rio', en: 'water, river', keys: ['pobo', 'agua', 'água', 'rio', 'water', 'river'], bo: 'Buture poboto.', exPt: 'Afundou na água.', col: 'Coqueiro · Documental' }
-      ];
-
-      function fold(s) {
-        return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-      }
-
-      function renderDemo(query) {
-        const q = fold(query);
-        const hit = SAMPLE.find(item =>
-          fold(item.word) === q ||
-          item.keys.some(k => fold(k) === q || (q.length >= 2 && fold(k).includes(q)))
-        ) || SAMPLE[0];
-
-        const box = document.getElementById('demoResult');
-        const safeBo = hit.bo.replace(new RegExp('(' + hit.word.split(' ')[0] + ')', 'i'), '<mark>$1</mark>');
-        const bridgeHint = uiLang === 'en' ? ' <span class="entry-tag">EN bridge: ' + hit.en + '</span>' : '';
-        box.innerHTML =
-          '<div class="entry-top">' +
-            '<h3 class="entry-word">' + hit.word + '</h3>' +
-            '<span class="entry-ipa">/' + hit.ipa + '/</span>' +
-            '<span class="entry-tag">CorBo #' + hit.id + ' · ' + hit.pos + '</span>' +
-            bridgeHint +
-          '</div>' +
-          '<p class="entry-def">' + hit.pt + '</p>' +
-          '<div class="entry-example">' +
-            '<strong>Boe Wadáru:</strong> ' + safeBo + '<br>' +
-            '<strong>Português:</strong> ' + hit.exPt + '<br>' +
-            '<small>' + hit.col + '</small>' +
-          '</div>' +
-          '<div class="entry-credit">Fabrício Ferraz Gerardi · CorBo 0.11.0 · DOI 10.5281/zenodo.12110451 · CC BY 4.0</div>';
-
-        document.querySelectorAll('#demoChips .chip').forEach(btn => {
-          btn.setAttribute('aria-pressed', String(fold(btn.dataset.q) === fold(hit.word) || (q === 'jaguar' && btn.dataset.q === 'jaguar')));
-        });
-      }
-
-      const input = document.getElementById('demoInput');
-      if (input) input.addEventListener('input', () => renderDemo(input.value));
-      document.querySelectorAll('#demoChips .chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (input) input.value = btn.dataset.q;
-          renderDemo(btn.dataset.q);
-        });
-      });
-
-      function applyLang(lang) {
-        uiLang = lang === 'en' ? 'en' : 'pt';
-        document.documentElement.lang = uiLang === 'en' ? 'en' : 'pt-BR';
-        document.getElementById('btnPt').setAttribute('aria-pressed', String(uiLang === 'pt'));
-        document.getElementById('btnEn').setAttribute('aria-pressed', String(uiLang === 'en'));
-        const dict = I18N[uiLang];
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const k = el.getAttribute('data-i18n');
-          if (dict[k]) el.textContent = dict[k];
-        });
-        document.querySelectorAll('[data-i18n-html]').forEach(el => {
-          const k = el.getAttribute('data-i18n-html');
-          if (dict[k]) el.innerHTML = dict[k];
-        });
-        renderDemo(input ? input.value : 'adugo');
-      }
-
-      document.getElementById('btnPt').addEventListener('click', () => applyLang('pt'));
-      document.getElementById('btnEn').addEventListener('click', () => applyLang('en'));
-
-      // Movimento sutil do Pátio Circular comandado pela rolagem (desligado em reduced-motion)
-      const wheel = document.getElementById('patioWheel');
-      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (wheel && !reduceMotion) {
-        let ticking = false;
-        window.addEventListener('scroll', () => {
-          if (ticking) return;
-          ticking = true;
-          requestAnimationFrame(() => {
-            const deg = Math.min(45, window.scrollY * 0.045);
-            wheel.style.transform = 'rotate(' + deg.toFixed(2) + 'deg)';
-            ticking = false;
-          });
-        }, { passive: true });
-      }
-
-      // Destaque automático para o sistema operacional do visitante
-      const ua = navigator.userAgent || '';
-      if (/Windows/i.test(ua)) {
-        const card = document.getElementById('card-win');
-        const badge = document.getElementById('badge-win');
-        if (card) card.classList.add('featured');
-        if (badge) badge.textContent = 'Recomendado para este PC';
-      }
-
-      // Atualiza links e tamanhos direto da última Release pública no GitHub
-      function bindAsset(id, asset) {
-        const el = document.getElementById(id);
-        if (el && asset && asset.browser_download_url) {
-          el.href = asset.browser_download_url;
-          if (asset.size && !/\(\d/.test(el.textContent)) {
-            const mb = (asset.size / (1024 * 1024)).toFixed(1).replace('.', ',');
-            el.textContent = el.textContent.trim() + ' (' + mb + ' MB)';
-          }
-        }
-      }
-
-      fetch('https://api.github.com/repos/' + repo + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-        .then(r => r.ok ? r.json() : null)
-        .then(rel => {
-          if (!rel || !Array.isArray(rel.assets)) return;
-          const pill = document.getElementById('versionPill');
-          if (pill && rel.tag_name) pill.textContent = rel.tag_name + ' · Código aberto · Offline-first';
-          const find = re => rel.assets.find(a => re.test(a.name));
-          const exe = find(/win-x64\.exe$/i) || find(/\.exe$/i);
-          const zip = find(/win-x64\.zip$/i);
-          const nipack = find(/\.nipack$/i);
-          const sha = find(/^SHA256SUMS\.txt$/i);
-          if (exe) {
-            bindAsset('dl-win-nsis', exe);
-            const heroBtn = document.getElementById('heroDownload');
-            if (heroBtn) heroBtn.href = exe.browser_download_url;
-          }
-          bindAsset('dl-win-zip', zip);
-          bindAsset('dl-bor-nipack', nipack);
-          if (sha) {
-            const shaEl = document.getElementById('dl-sha');
-            if (shaEl) shaEl.href = sha.browser_download_url;
-          }
-        })
-        .catch(() => {});
-    })();
-  </script>
+  <script src="assets/site.js?v=2" defer></script>
 </body>
 </html>
