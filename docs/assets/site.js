@@ -133,10 +133,10 @@
       ex_label: 'Exemplo escolar / documental',
       usb_eyebrow: 'FEITO PARA ESCOLAS SEM SINAL',
       usb_title: 'Cabe num pendrive. <em>Atualiza sem Wi-Fi.</em>',
-      usb_1_t: 'Pacote .nipack (1,4 MB)',
+      usb_1_t: 'Pacote .nipack (2,7 MB)',
       usb_1_d: 'Dicionário, frases paralelas, trilhas e corretor empacotados num único arquivo. O navegador confere o hash SHA-256 e instala sem internet.',
       usb_2_t: 'Instalação sem administrador',
-      usb_2_d: 'O instalador Windows (117,5 MB) instala na pasta do usuário, sem pedir permissão de TI. Há também versão portátil ZIP para rodar direto do pendrive.',
+      usb_2_d: 'O instalador Windows (118,5 MB) instala na pasta do usuário, sem pedir permissão de TI. Há também versão portátil ZIP para rodar direto do pendrive.',
       usb_3_t: 'Oficina escolar em PDF A4 + Teclado Keyman',
       usb_3_d: '2.107 frases anotadas em trilhas por faixa etária, caderno local que imprime em folha A4 e teclado aberto Keyman (MIT) para Windows, Linux, macOS e celular.',
       dl_title: 'Baixe e teste agora.',
@@ -190,10 +190,10 @@
       ex_label: 'School / documentary example',
       usb_eyebrow: 'BUILT FOR OFFLINE SCHOOLS',
       usb_title: 'Fits on a USB stick. <em>Updates without Wi-Fi.</em>',
-      usb_1_t: '.nipack bundle (1.4 MB)',
+      usb_1_t: '.nipack bundle (2.7 MB)',
       usb_1_d: 'Dictionary, parallel sentences, learning tracks, and spellchecker in one file. The browser verifies SHA-256 and installs offline.',
       usb_2_t: 'No admin rights required',
-      usb_2_d: 'The Windows installer (117.5 MB) installs per-user on locked school lab PCs. A portable ZIP runs straight from a USB drive.',
+      usb_2_d: 'The Windows installer (118.5 MB) installs per-user on locked school lab PCs. A portable ZIP runs straight from a USB drive.',
       usb_3_t: 'A4 school PDF workshop + Keyman keyboard',
       usb_3_d: '2,107 annotated sentences in age-graded tracks, printable A4 notebook export, and open MIT Keyman keyboard for Bororo.',
       dl_title: 'Download and test now.',
@@ -238,7 +238,7 @@
     });
   }
 
-  // --- 3. HIDRATAÇÃO DINÂMICA DA RELEASE DO GITHUB (FALLBACK ESTÁTICO v0.1.0 JÁ NO HTML) ---
+  // --- 3. HIDRATAÇÃO DINÂMICA DA RELEASE DO GITHUB (FALLBACK ESTÁTICO v0.2.0 JÁ NO HTML) ---
   function fmtSize(bytes) {
     var mb = bytes / (1024 * 1024);
     return mb.toFixed(1).replace('.', ',') + ' MB';

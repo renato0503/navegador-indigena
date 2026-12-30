@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://renato0503.github.io/navegador-indigena/"><strong>⬇ Download Page</strong></a> ·
-  <a href="https://github.com/renato0503/navegador-indigena/releases/latest"><strong>Latest Release (v0.1.0)</strong></a> ·
+  <a href="https://github.com/renato0503/navegador-indigena/releases/latest"><strong>Latest Release (v0.2.0)</strong></a> ·
   <a href="https://github.com/renato0503/navegador-indigena/issues"><strong>Send Feedback</strong></a>
 </p>
 
@@ -25,15 +25,15 @@
 
 ## How to download and install (Windows)
 
-1. **Installer (recommended, no admin rights required):** download **[NavegadorIndigena-0.1.0-win-x64.exe](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.1.0-win-x64.exe)** and run it. If Windows SmartScreen appears, click **More info → Run anyway** (you can verify the file against `SHA256SUMS.txt`).
-2. **Portable ZIP (USB-ready, no installation):** download **[NavegadorIndigena-0.1.0-win-x64.zip](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.1.0-win-x64.zip)**, extract it, and run **`Navegador Indígena.exe`**.
+1. **Installer (recommended, no admin rights required):** download **[NavegadorIndigena-0.2.0-win-x64.exe](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.2.0-win-x64.exe)** and run it. If Windows SmartScreen appears, click **More info → Run anyway** (you can verify the file against `SHA256SUMS.txt`).
+2. **Portable ZIP (USB-ready, no installation):** download **[NavegadorIndigena-0.2.0-win-x64.zip](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.2.0-win-x64.zip)**, extract it, and run **`Navegador Indígena.exe`**.
 3. **Offline language pack:** `bor.nipack` can be imported without internet in **Settings → Language packs → Import pack (.nipack)**.
 
 ## Quick test checklist (works offline)
 
 1. Switch the top-bar bridge selector from `PT` to `EN`.
 2. Search `jaguar`, `seed`, `adugo`, or `bapera` in the dictionary (`▤`) to explore definitions, morphology and up to 5 real parallel corpus examples.
-3. Try **Assisted translation (`⇄`)** for similar corpus sentences and word-by-word dictionary glosses.
+3. Try **Assisted translation (`⇄`)** for a translation-memory suggestion, word-by-word glosses (lemma, morphology and corpus-ordered meanings) and similar corpus sentences.
 4. Open **Learning paths** or **Writing workshop** on the New Tab and test **Save PDF** (A4 blank or filled worksheet).
 5. Try the built-in **Virtual keyboard (`⌨`)** and slash commands (`/new tab`, `/buscar adugo`).
 
@@ -43,4 +43,5 @@ Found a bug or want to share feedback? [Open an issue](https://github.com/renato
 
 - **Coordination:** Renato Rosa
 - **Bororo data:** *CorBo: Corpus da Língua Bororo* (`v0.11.0`, DOI [`10.5281/zenodo.12110451`](https://doi.org/10.5281/zenodo.12110451)) by Fabrício Ferraz Gerardi (`LanguageStructure`), **CC BY 4.0**.
-- **Software:** MIT License ([LICENSE](LICENSE) · [CREDITS.md](CREDITS.md)).
+- **Assisted translation engine:** `tradutor_bororo` by Fabrício Ferraz Gerardi (`LanguageStructure`), commit `04d8e8b`; code under **GNU AGPL-3.0-or-later** ([LICENSE-tradutor-bororo.txt](LICENSE-tradutor-bororo.txt)) and CorBo-derived data under **CC BY 4.0**. It works offline by corpus retrieval, without a language model.
+- **Software:** MIT License for the application; the assisted translation component is AGPL-3.0-or-later ([LICENSE](LICENSE) · [CREDITS.md](CREDITS.md)).
