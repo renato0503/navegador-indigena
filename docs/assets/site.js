@@ -254,7 +254,7 @@
     });
   }
 
-  // --- 3. HIDRATAÇÃO DINÂMICA DA RELEASE DO GITHUB (FALLBACK ESTÁTICO v0.2.0 JÁ NO HTML) ---
+  // --- 3. HIDRATAÇÃO DINÂMICA DA RELEASE DO GITHUB (FALLBACK ESTÁTICO v0.2.1 JÁ NO HTML) ---
   function fmtSize(bytes) {
     var mb = bytes / (1024 * 1024);
     return mb.toFixed(1).replace('.', ',') + ' MB';

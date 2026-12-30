@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://renato0503.github.io/navegador-indigena/"><strong>⬇ Download Page</strong></a> ·
-  <a href="https://github.com/renato0503/navegador-indigena/releases/latest"><strong>Latest Release (v0.2.0)</strong></a> ·
+  <a href="https://github.com/renato0503/navegador-indigena/releases/latest"><strong>Latest Release (v0.2.1)</strong></a> ·
   <a href="https://github.com/renato0503/navegador-indigena/issues"><strong>Send Feedback</strong></a>
 </p>
 
@@ -25,10 +25,10 @@
 
 ## How to download and install (Windows)
 
-1. **Installer (recommended, no admin rights required):** download **[NavegadorIndigena-0.2.0-win-x64.exe](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.2.0-win-x64.exe)** and run it. If Windows SmartScreen appears, click **More info → Run anyway** (you can verify the file against `SHA256SUMS.txt`).
-2. **Portable ZIP (USB-ready, no installation):** download **[NavegadorIndigena-0.2.0-win-x64.zip](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.2.0-win-x64.zip)**, extract it, and run **`Navegador Indígena.exe`**.
+1. **Installer (recommended, no admin rights required):** download **[NavegadorIndigena-0.2.1-win-x64.exe](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.2.1-win-x64.exe)** and run it. If Windows SmartScreen appears, click **More info → Run anyway** (you can verify the file against `SHA256SUMS.txt`).
+2. **Portable ZIP (USB-ready, no installation):** download **[NavegadorIndigena-0.2.1-win-x64.zip](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.2.1-win-x64.zip)**, extract it, and run **`Navegador Indígena.exe`**.
 3. **Offline language pack:** `bor.nipack` can be imported without internet in **Settings → Language packs → Import pack (.nipack)**.
-4. **Linux and macOS:** [AppImage](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-linux-x86_64.AppImage) · [.deb](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-linux-amd64.deb) · macOS [Intel .dmg](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-mac-x64.dmg) · [Apple Silicon .dmg](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-mac-arm64.dmg).
+4. **Linux and macOS:** [AppImage](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.1/NavegadorIndigena-0.2.1-linux-x86_64.AppImage) · [.deb](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.1/NavegadorIndigena-0.2.1-linux-amd64.deb) · macOS [Intel .dmg](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.1/NavegadorIndigena-0.2.1-mac-x64.dmg) · [Apple Silicon .dmg](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.1/NavegadorIndigena-0.2.1-mac-arm64.dmg).
 
 ## Quick test checklist (works offline)
 

@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://renato0503.github.io/navegador-indigena/"><strong>⬇ Página de Download</strong></a> ·
-  <a href="https://github.com/renato0503/navegador-indigena/releases/latest"><strong>Última Versão (v0.2.0)</strong></a> ·
+  <a href="https://github.com/renato0503/navegador-indigena/releases/latest"><strong>Última Versão (v0.2.1)</strong></a> ·
   <a href="https://github.com/renato0503/navegador-indigena/issues"><strong>Enviar Feedback</strong></a>
 </p>
 
@@ -35,23 +35,23 @@ O **Navegador Indígena** é um navegador desktop gratuito, de código aberto e 
 ## Como baixar e instalar (Windows)
 
 ### Opção 1 — Instalador (recomendado, não precisa ser administrador)
-1. Baixe **[NavegadorIndigena-0.2.0-win-x64.exe](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.2.0-win-x64.exe)** (ou acesse a [Página de Download](https://renato0503.github.io/navegador-indigena/)).
+1. Baixe **[NavegadorIndigena-0.2.1-win-x64.exe](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.2.1-win-x64.exe)** (ou acesse a [Página de Download](https://renato0503.github.io/navegador-indigena/)).
 2. Dê dois cliques no arquivo baixado.
    - Se o Windows mostrar a tela azul do **SmartScreen** (*"O Windows protegeu o computador"*), clique em **Mais informações → Executar assim mesmo**. *(O projeto ainda não possui certificado comercial de assinatura digital; você pode conferir o arquivo com `SHA256SUMS.txt`.)*
 3. Siga o assistente (instala na sua conta de usuário, sem pedir senha de administrador) e abra o **Navegador Indígena** pelo atalho na Área de Trabalho ou Menu Iniciar.
 
 ### Opção 2 — Versão portátil (pendrive, sem instalar nada)
-1. Baixe **[NavegadorIndigena-0.2.0-win-x64.zip](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.2.0-win-x64.zip)**.
+1. Baixe **[NavegadorIndigena-0.2.1-win-x64.zip](https://github.com/renato0503/navegador-indigena/releases/latest/download/NavegadorIndigena-0.2.1-win-x64.zip)**.
 2. Extraia a pasta inteira para o computador ou pendrive.
 3. Abra **`Navegador Indígena.exe`** dentro da pasta extraída.
 
 ### Outros arquivos na Release
 - **`bor.nipack`** — pacote independente do idioma Bororo para testar atualização offline via pendrive em **Configurações → Pacotes de idioma → Importar pacote (.nipack)**.
-- **`SHA256SUMS.txt`** — hashes SHA-256 para conferir a integridade dos arquivos baixados (`Get-FileHash .\NavegadorIndigena-0.2.0-win-x64.exe -Algorithm SHA256`).
+- **`SHA256SUMS.txt`** — hashes SHA-256 para conferir a integridade dos arquivos baixados (`Get-FileHash .\NavegadorIndigena-0.2.1-win-x64.exe -Algorithm SHA256`).
 
 ### Linux e macOS
-- **Linux (x64):** [AppImage](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-linux-x86_64.AppImage) · [.deb](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-linux-amd64.deb)
-- **macOS:** [Intel (x64) .dmg](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-mac-x64.dmg) · [Apple Silicon (arm64) .dmg](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-mac-arm64.dmg) · portáteis [.zip Intel](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-mac-x64.zip) e [.zip arm64](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-mac-arm64.zip)
+- **Linux (x64):** [AppImage](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.1/NavegadorIndigena-0.2.1-linux-x86_64.AppImage) · [.deb](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.1/NavegadorIndigena-0.2.1-linux-amd64.deb)
+- **macOS:** [Intel (x64) .dmg](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.1/NavegadorIndigena-0.2.1-mac-x64.dmg) · [Apple Silicon (arm64) .dmg](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.1/NavegadorIndigena-0.2.1-mac-arm64.dmg) · portáteis [.zip Intel](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.1/NavegadorIndigena-0.2.1-mac-x64.zip) e [.zip arm64](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.1/NavegadorIndigena-0.2.1-mac-arm64.zip)
 
 ---
 
