@@ -1,0 +1,301 @@
+conjunto	sent_id	grupo	prioridade	bororo	traducao	traducao_vizinha_sugerida	ok_ou_correcao
+dev	279-4	num	alta	Nowu aroe maiwu utumode mato .	Aí ia chegar a alma nova.	É para chamar o espírito novo que eles tocam a cabacinha e a flauta. A alma nova ia vir.	
+dev	363-7	num	alta	Icare cere cedamudo nono biega tu je .	Aí descansamos um pouco.	Depois bebemos uma aguinha e fomos embora de novo.	
+dev	73-2	num	alta	Erore woje, awara kae paci .	Tinham ido lá para a estrada.	Tinham saído da estrada no rumo da cabeceira.	
+dev	AdugoBiri-2.10-4	AdugoBiri	alta	A , areme eregodure toro , etaregodo etogi tu .	Ah! As mulheres correm para lá ao encontro deles.	As mulheres dizem: Ba! Está chegando o grito dos nossos parentes! Está chegando o grito dos nossos parentes! Ah! As mulheres correm para lá ao encontro deles.	
+test	370-9	num	alta	Icare ire imugudo tu .	Fiquei um tempo.	Depois me levantei para ir embora de novo.	
+test	458-4	num	alta	Icare inudure woe tu .. .	Eles diziam Meu filho, menino, meu primo, agora você me fez ficar com medo.		
+test	684-8	num	alta	Imagokare , mare iwabore makore itada .	Eu não falava. Mas era o meu coração que falava dentro de mim.	Falei assim enquanto jogava.	
+test	71-4	num	alta	Icare inagore imodukare tugu iwure to , imode itogorido tabo .	Ai eu disse: - Não vou colocá-lo, eu vou me machucar com ele.	Depois eu disse Cunhado, aperta bem esse cavalo.,Aí o branco disse Isso mesmo, aperta bem mesmo.	
+test	862-8	num	alta	Cenagore iage etaregodu , iage etaregodu !	Estávamos já perto da ponte.	Partimos de novo andamos bastante e depois chegaram outros. Dissemos Estão chegando os outros, estão chegando outros!	
+test	872-6	num	alta	Akore iwagedu , iwagedu !	- Um tatupeba está metido aqui.		
+test	939-9	num	alta	Oinore ure baru to .	Era alta e espessa.		
+test	Jussila-21	Jussila	alta	Ere turemo toro baru to  .	Eles entraram no céu e.	Eles bateram o pé na entrada do céu , pa , a porta se fechou.	
+test	boe_ero_01_04-2	boe_ero	alta	Boere iedo taci , icare ie akedure , icare Boere rogu bu .	Logo dão o nome e quando termina, o deitam.	O tempo foi passando e ele se tornou um homem, os bororo furam-lhe o beiço e cantam por um bom tempo o canto para dar o nome ou para furação do beiço.	
+test	dic_0818	dic	alta	iogugudure imerui ipo ao ji duji .	tenho medo de andar na pinguela.	o pedregulho estragou a ponta da minha flecha.	
+dev	111-2	num	media	Mare boe bokware .	Mas não tinha ninguém.		
+dev	12-3	num	media	Nowu cemedage ma , boe moture toro etododai jamedu .	E para os outros nossos colegas a paisagem estava bonita na frente deles também.		
+dev	14-3	num	media	Iragoje raire Kejari keje , iparedure imi dutabo .	Fiquei bastante tempo em Kejari enquanto era jovem.		
+dev	153-4	num	media	Iwo awu ikerogu ko jao .	Eu vou comer esta comidinha primeiro. Ai eu fui embora.		
+dev	156-1	num	media	Icare imagore pugeje .	Depois eu falei de novo.		
+dev	17-3	num	media	Boe epagare bogai .	E ficaram esperando por ele.		
+dev	206-4	num	media	Boe moture toro nowu nowa padure tadawu kae .	Estava muito bonito lá para o lado onde fica a tabatinga.		
+dev	208-6	num	media	Icare ere tugu tugu aria to .	Aí eles forma colocando tudo na panela.		
+dev	25-2	num	media	Itaregodure Kejari kae , mato Koroia piji pugeje .	Cheguei a Kejari, procedente da Colônia de novo, foi na Colônia que meu pai morreu.		
+dev	284-2	num	media	Bakoro Kudure ako oino ji .	Era Bakoro Kudu que estava cantando.		
+dev	29-6	num	media	Kode ire kare ewido tu, ewido tu, ekeje, akirorogu bogai .	Por isso eu fiquei pescando, pescando, em troca de algum agrado.		
+dev	299-1	num	media	Akore ica , tagerogu reo .	Ele disse eis , aqui está sua comidinha .		
+dev	3-1	num	media	Iwudure Koroia keje .	Eu nasci na Colônia (Tereza Cristina).		
+dev	362-5	num	media	Itaiwore ji , tu , ukare nono boe jetumode kejeboere .	Observei-o. Parecia que não tivesse nada.		
+dev	364-2	num	media	Akore akaiwodo oino awu inagu caciwororogu rekodumode barogo ji .	Ele disse: olhe o meu cachorrinho vai correr com algum bicho.		
+dev	37-2	num	media	Aregodure tabowu tapira kodu , aroe , boe kaguru , padura kuru , jukudu .	e voltou trazendo carne, arroz, gordura, rapadura e farinha de mandioca.		
+dev	374-4	num	media	Emarogu reo , mugure oino joru tada .	Hei-lo, está ai no fogo.		
+dev	41-1	num	media	Dukejere icare ia baraedu aregodure toro Meruri piji, imarido tabo .	Depois chegou um branco procedente de Meruri, com carro de boi., Olhei...		
+dev	43-2	num	media	Icare ikodumode ebo !	Então eu vou com eles!		
+dev	44-6	num	media	Arego akoroerogu kae !	Vai procurar a sua bagagem.		
+dev	449-4	num	media	iorudure mariguduwuge etadawu boe ji .	Eu vi gente que ficou no meio dos antigos.		
+dev	465-4	num	media	Iture mato bogai mato .	Eu vim cá a procura dele.		
+dev	53-1	num	media	Icare cedure jii to .	Aí fomos para lá longe.		
+dev	54-2	num	media	Boe cere paginoi karega paro oino woe .	Não somos só nós Bororo que chegamos aqui.		
+dev	545-1	num	media	Icare iorudure pobo ji .	Aí encontrei água.		
+dev	56-1	num	media	Ire itaimo nowu pobo moturewu to .	Eu tomei banho nesse rio claro.		
+dev	580-5	num	media	Padumode pamaragodae kae dukeje , pamode nowu kare ki reko reko .	Quando formos no trabalho, vamos levar sempre o peixe seco.		
+dev	62-1	num	media	Icare iture toro etae .	Depois dirigi-me até eles.		
+dev	64-3	num	media	Egore awu baraedu akore aregodumode rakuduie tapiradoge ewogai .	Disseram O branco está perguntando se você vai campear os bois. Eu não hesitei.		
+dev	65-2	num	media	Nowu baraedu akore tamagodo ji rekodumode rugadu du bogai .	O branco disse: falem para ele se vai mesmo atrás deles.		
+dev	65-6	num	media	Icare inagore iregodumode ewogai rugadu .	Aí eu respondi eu vou mesmo procurá-los.		
+dev	653-2	num	media	Nono icare emagokare .	Aí eles não falaram nada.		
+dev	682-8	num	media	Akore boe karega , Bororo rema .	Akore bororo! Eu não conheço Bororo.		
+dev	69-2	num	media	Awu maku ai , uwo awu reko toro .	Entreguem isto para ele, para ele levar.		
+dev	711-12	num	media	Ure korawu tangerina tabo cewogai .	Tinha enchido o toyota de tangerinas para nós.		
+dev	718-13	num	media	Cenagore aregodu, aregodu !	Falamos Está chegando, está chegando!		
+dev	718-9	num	media	Icare uture toro cebiji .	Aí ele foi embora de nós.		
+dev	72-4	num	media	Icare ire imugudo keje .	Depois eu montei.		
+dev	76-6	num	media	Ino tapiradoge ei .	Até os meus bois.		
+dev	78-4	num	media	Ure bie iwadaru ji .	Ele lhe comunicou minha resposta.		
+dev	81-7	num	media	Ikodure cewu metage eeda kae .	Fui no lugar onde estavam os outros.		
+dev	82-2	num	media	Kode Pemore iwie .	Então Deus me avisou.		
+dev	84-1	num	media	Icare eregodure rugadu .	Aí eles correram...		
+dev	84-6	num	media	Nonore icare jekarere .	Aí então ele ficou contente.		
+dev	861-1	num	media	Icare egore marigu !	Então disseram Vamos tocá -los com a rede.		
+dev	865-5	num	media	Mare oecerewuge etawadu eedure tada .	Lá tinha só matrinchão.		
+dev	89-1	num	media	akore awu jire Boe egore Luiz Corewu .	Ele disse Este fazendeiro é chamado Luiz Preto.		
+dev	895-2	num	media	Cegodure , aroe ekudugodure pugeje kae gae gae !	Fomros, depois as almas gritaram de novo: Kae gae gae!		
+dev	926-7	num	media	Icare eture , ekudugodure .	Aí foram embora gritando. Estavam fazendo as almas gritarem, dizendo Kae gae gae!		
+dev	933-6	num	media	Inagore padredoge bokware pagabo !	Não tem padres conosco!		
+dev	941-1	num	media	Icare ire ipanela maku ai .	Depois eu dei a minha panela para ela.		
+dev	983-15	num	media	Ire emagu ai .	Eu as dei a você		
+dev	985-5	num	media	Inagore Pemo koia .	Eu respondi foi (por causa de) Pemo.		
+test	108-2	num	media	Awu aredurogu , Cecília Joware Etaga , aere itaregodure .	Cheguei na casa de minha irmã Cecília Joware Etaga		
+test	108-4	num	media	Cewu maga kurodu kejegodu itaregodure woe .	Bem no meio do tempo das mangas maduras.		
+test	110-3	num	media	Imearudae moture, dukodire itaregodu moture woe Meruri kae .	O meu pensamento era bom, por isso minha chegada a Meruri foi bonita.		
+test	110-7	num	media	Inogwagere iegare tabo .	Comia com alegria.		
+test	111-7	num	media	ia iparedu akore marigu !	eis que um rapaz falou: - Vamos! Vamos!		
+test	153-10	num	media	Icare inogwage akedure .	Aí eu acadei de comer.		
+test	156-2	num	media	Inagore inoba paromode ?	Disse: O que vamos fazer?		
+test	163-5	num	media	Ire iremo kae .	Eu entrei.		
+test	20-1	num	media	Akedure dukeje icare ure aroia maku etai , boe eiamedu boe etai .	Depois que acabou ele deu para eles roupa, para todos.		
+test	20-2	num	media	Ukare diiero maku , ure aroia rugadu maku .	Não deu dinheiro, deu roupa mesmo.		
+test	23-1	num	media	Dukeje icare iture mato .	Depois eu vim embora.		
+test	24-1	num	media	Icare ure itaidugo nono nono iaboere ii .	Aí ele me deu vontade (de algo).		
+test	278-1	num	media	Icare ere baia towuje .	Aí eles construíram a tenda.		
+test	278-2	num	media	Icare ere baporogu reko , ere kaiwora reko , nowu aroe etawararege etae .	Depois trouxeram os chocalhinhos, e a varinha do tambor, para os xamãs das almas.		
+test	278-5	num	media	Icare eture mato .	Depois eles viream para cá.		
+test	278-7	num	media	Icare ere togwa tugu cibae ewari to , ere togwa tugu parira to .	Então começaram a tocar as cabacinhas das almas, eles tocaram as flautas.		
+test	278-8	num	media	Ere nowu cibae ewari akodo re re re re re re .. .	Eles tocaram as cabacinhas (assim) re re re re re...		
+test	28-3	num	media	Boe emagare nono Jarudori keje .	Tinha muitos Bororos em Jarudori.		
+test	287-1	num	media	Nonore ere tamudo pugeje .	Aí eles descansam de novo.		
+test	29-5	num	media	Barae emagare, barae eke kuri, ekudae kuri, enoroe kuri, etaidu rakare kare ji .	Tinha muitos brancos, tinha muita comida dos brancos, muitas coisas deles, eles gostavam muito de peixe.		
+test	298-11	num	media	Imire ire pawuje itao biji .	Eu descobri por minha conta.		
+test	308-1	num	media	Icare akore imedu !	Eu disse: homem!		
+test	36-3	num	media	Icare iegarere Pao ie tabo .	Então fiquei alegre em nome de Deus.		
+test	364-4	num	media	Umodukare tugo enokuri kori .	Ele não deixa para trás algum tatu-bola		
+test	364-9	num	media	Icare ikudumode boe kuru ce .	Então eu vou tomar caldo.		
+test	365-4	num	media	Ioku aidunure boegedo ji , boe akurugudure .	Eu estava gostando de ver aquele campo limpo.		
+test	370-7	num	media	Iwo pajeboe mugudo woe jao .	Para eu deixar aqui o que nos incomoda.		
+test	371-5	num	media	Wojere pagodumode woje .	Vamos seguir neste rumo.		
+test	374-15	num	media	Ure maku cenai tu , ure jurogu bu keje .	Aí ele deu para nós , acrescentou uma farinha de mandioca.		
+test	375-9	num	media	Woere pamugumode woe .	Nós vamos ficar aqui.		
+test	376-2	num	media	Akedure tu , dukeje icare cedure toro nowu itura kae .	Logo que acabamos fomos para a mata.Quando chegamos, ele disse Meu genro.		
+test	376-8	num	media	Icare ire jepara to ji .	Ai eu bati a foice.		
+test	420-3	num	media	Egore aroe ekudugo , aroe ekudugo !	- Façam gritar as almas, façam gritar as almas.		
+test	425-8	num	media	Icare ere joru tugu to .	Aí eles puseram fogo.		
+test	45-7	num	media	Aeku akemode Meruri bogai .	Você deseja muito ver Meruri.		
+test	474-10	num	media	Akore awu amadrinha ji pugeje .	Depois disse de novo para a sua madrinha.		
+test	476-13	num	media	Icare iture toro, Igreja to .	Depois eu fui na Igreja		
+test	477-5	num	media	Icare iture toro ae .	Ai eu fui lá onde ele estava.		
+test	492-4	num	media	Uo aregodure Guiratinga piji boe ebo .	Seu pai veio de Guiratinga, veio com outros bororos.		
+test	493-1	num	media	Icare inagore taedumodukare woe .	Depois eu lhes disse Vocês não vão ficar aqui.		
+test	5-3	num	media	Nonore ere ba to .	Aí eles fizeram aldeia.		
+test	5-6	num	media	Makore Boe ji boe ewadaru tabo ia meriri mako rakarewu tabo .	falava em bororo para os Bororos usava alto-falante.		
+test	521-5	num	media	Egore taiodo ewugeje , iwo itaimo , ikugudugodu boeru koia .	Disseram: - Empurrem-nas (= façam as almas ir embora), eu quero ir banhar, estou ficando fraco de calor.		
+test	53-8	num	media	Egore woere boe ewa eware apue ji .	Aqui que os Bororo costumam matar paca.		
+test	55-1	num	media	Barogwa to cedure pugeje .	Na manhã seguinte partimos de novo.		
+test	55-2	num	media	Cegodo jii ... cedaregodure ia pobo moturewu kae .	Andamos bastante e chegamos a um córrego bonito.		
+test	56-2	num	media	Baraedu ure comida to cegeje .	O branco fez comida para nós.		
+test	56-5	num	media	Ipagudure toro kaiamo bogai .	Eu estava lá com medo do Xavante.		
+test	57-8	num	media	Inagore wo , icare kaiamomode iwido !	Aí eu disse, oh, agora o Xavante vai me matar!		
+test	580-3	num	media	Itaregodu kare ebo !	Eu cheguei com peixe!		
+test	59-1	num	media	Icare akore tamagodo jewu índio ae .	Então ele disse Falem para esse índio.		
+test	59-6	num	media	Boe kori jore iwugeje tuku !	A raiva tomou conta de mim!		
+test	606-19	num	media	Cedure woe, nowu cewoadaerogu kae .	Aí nós fomos jogar.		
+test	61-1	num	media	Egore mato akuduwo ia pobo corewurogu ce !	Eles disseram venha beber um cafezinho.Eu não sentei logo.		
+test	62-3	num	media	inagore madia , egore madia , egore pobo corewurogu reo , aku !	E disseram Aqui o cafezinho.		
+test	64-1	num	media	Dukejere icare egore iorubodare !	Depois disseram Cunhado! Eu respondi Hm?!		
+test	65-7	num	media	Icare egore taregodumoduie ewogai rugadu .	Eles disseram - que vocês irão mesmo procurá-los.		
+test	652-4	num	media	Akore tagi , tawirere ?	Disse Vocês são casados?		
+test	652-7	num	media	Nono nowu padre Pedro makore ei pugeje , akore tawire bokware mare tagoki maere ii .	Padre Pedro falou para eles também, vocês são solteiros e sempre estão zangando comigo.		
+test	653-14	num	media	Inagore kajao , tawudugu bokwa .	Eu disse, calma, vocês não têm paciência.		
+test	66-2	num	media	Tamagodo ji okwage kuriwo , kudu kuriwo kape ce .	Digam-lhe que coma bastante, que tome bastante café.		
+test	66-4	num	media	Care egore iorubodare !	Então eles disseram: Cunhado!		
+test	682-5.1	num	media	Akore mare  tamode bai oto akudo .	Disse: mas vocês vão fazer limpeza na frente da casa .		
+test	684-6	num	media	Awu tabo kana icare cewimode !	Será que desta vez vamos morrer?		
+test	711-4	num	media	Dukeje icare cewu baraedu ure to meriri ure pemegado .	Depois o outro branco concertou o seu carro.  Depois nós pulamos no nosso carro e fomos embora atrás deles, com eles.		
+test	714-15	num	media	Egore pawo pagaimo jao .	Disseram Vamos tomar banho primeiro.		
+test	718-6	num	media	Icare nowu padre aregodure , akore tadumode campo kae .	Ai o padre chegou e disse: vocês vão lá para o aeroporto.		
+test	759-4	num	media	Cewu barae etorere kare ewuodo rawuje .	As meninas filhas dos brancos limparam os peixes. E logo que acabaram, os colocaram em cordas, em paus e no telhado da casa.		
+test	76-5	num	media	Ire boe kado ei mamo , mamo !	Eu toquei-os dizendo: Vamos!		
+test	77-7	num	media	akore iage ewogwa kimo .	Ainda faltam mais.		
+test	791-10	num	media	Egore boe jokodu !	Tinha peixe para as Irmãs e para os Bororo.		
+test	80-1	num	media	Icá , monore icare Pao Pemore turawuje iwugeje .	Aí nosso Pai Deus desceu sobre mim.		
+test	81-4	num	media	Icare iture nowu tapira bogai pugeje , iegare tabo .	Aí fui procurar de novo aqueles bois, com alegria.		
+test	83-1	num	media	Boe kimo rema , nowu tapiradoge etae radu rekodure .	Não foi à toa, eis que ele correu no rumo dos bois.		
+test	832-8	num	media	Icare cemagare rugadu .	Íamos todos unidos, um perto do outro.		
+test	835-12	num	media	Nowuge emaragodure Boe eke ji .	Eles preparavam a comida para os Bororo.		
+test	844-7	num	media	Kodire boe eke kuricigore .	Por isso os Bororos tinham muita comida.		
+test	86-10	num	media	Ikodui apo goro goro goro, tapiradoge ebo .	Andando sempre com ele, e com os bois.		
+test	861-11	num	media	Nowuge eire cerugodure tariga tabo .	Com estes nós lutamos de facão.		
+test	866-4.1	num	media	Ia tori pegarogu pado tai nono pobo kajeje du tadare emugure .	Tinha um lugar ruim de pedra que atravessava o rio, e eles estavam dentro.		
+test	871-4	num	media	Kodi icare , imode ikeragu nabure ji , icare ekodure ikoda piji .	Então eu ia pegar essas araras, mas elas foram embora antes de eu chegar!		
+test	871-9	num	media	Icare cegodure jice .	Aí fomos para lá.		
+test	873-12	num	media	Itaiwore toro tu .	Eu fiquei observando-o.		
+test	876-7	num	media	Ire ikeragu ia ri ji pugeje , ire barigu itododai kuci .	Peguei uma pedrinha e a joguei na minha frente chuku!		
+test	894-9	num	media	Cemagore baru to Pao bogai .	Falamos ao céu com Deus.		
+test	896-1	num	media	Icare cedaregodure woe .	Aí chegamos aqui.		
+test	90-5	num	media	Ire ike okwaru kowu , ire bo gorido tu , ire kagirido tu .. .	Eu assei meu tatu, sapequei o casco dele, o esquartejei.		
+test	91-1	num	media	Icare ire akedudo dukeje , icare nowu baraedu Luiz Birico aregodure to mea tabo .	Quando acabei, o baraedu Luiz Pele Preta chegou com seu presente.		
+test	932-4	num	media	Nonore icare imagokare .	Aí eu não respondi.		
+test	933-7	num	media	Egore kode icare ako oino aragoduwo ?	Eles diziam: Então ela diz que é para você cantar?		
+test	94-4	num	media	Kodire pagaregodu marigumode Meruri to .	Assim chegaremos logo a Meruri.,Eu disse Sim!		
+test	978-5	num	media	Woere imugure woe !	Eu moro aqui!		
+test	983-11	num	media	Icare ire nowu baigadoge emagu ai .	Aí eu lhe dei os arcos.		
+test	983-12	num	media	Akore nowu piribi pugeje .	Ele disse: essas cabacinhas de novo.		
+test	985-6	num	media	Akore kaboba iere Pemo ?	Ele disse O que se chama Pemo?		
+test	985-7	num	media	Inagore awu iere Pemo .	Eu disse: este que se chama Pemo.		
+test	986-17	num	media	Icare ure turemo toreduje bogai .	Ai ele entrou para (falar com) sua mulher.		
+dev	AdugoBiri-1.9	AdugoBiri	baixa	Ure iwobe etagedudo , ure iedagamage , imanamage , ure etagedudo , kodire bokwamodukare adugo maku , aigo maku , aipoburewu maku , ikudawu ce , imori ce .	Ele acabou com o meu povo, ele acabou com os meus padrinhos e com os meus irmãos mais velhos. Por isso ele não vai deixar de entregar a onça pintada, a onça parda, a jaguatirica, para ser o meu couro, como recompensa.		
+dev	AdugoBiri-2.10	AdugoBiri	baixa	Ure care , Boere akedudo dukeje , icare Boe eture , adugo apo .	Quando os Bororo terminam, vão embora com ela, com a onça pintada.		
+dev	Jussila-1#5	Jussila-1#	baixa	Ure tubemo to moto to boe co ji .	À noite ele socou o cajado no chão.		
+dev	Jussila-25	Jussila	baixa	Ca je pagagodure nono .	E assim se perdeu.		
+dev	Jussila-3	Jussila	baixa	Eture jii pobo oiagi , care ekerogu akedure nono .	Foram longe no meio do rio , e as comidas foram acabando.		
+dev	boe_ero_01_02	boe_ero	baixa	Boe etonaregedu buture , Boe etonaregedu imedurogu buture .	Quando seu filho nasce, seu filho menino nasce.		
+dev	boe_ero_02_08	boe_ero	baixa	Akore ah , oino , akore mato , mato , mato , oino .	"Ela respondeu: ""O quê?"" assim, ela diz: ""Venha, venha, venha, venha"", assim."		
+dev	boe_ero_03_07	boe_ero	baixa	Dukeje Boe emearutorumode ai , dukeje Boe emago pemegamode ai .	Aí a gente vão acreditar em você, aí as pessoas vão falar bem de você.		
+dev	boe_ero_07_18	boe_ero	baixa	Inogituware ji pugeje .	Eu o aconselhei novamente .		
+dev	boe_ero_08_07	boe_ero	baixa	Awu reo , iaboe reo pugeje .	Há este, outra coisa novamente.		
+dev	dic_0022	dic	baixa	ure ado imaragodudo .	ele fez você me fazer trabalhar.		
+dev	dic_0041	dic	baixa	ai akeragu boe ji .	você pegando algo.		
+dev	dic_0047	dic	baixa	aiagu boe maku .	que é para você dar algo.		
+dev	dic_0073	dic	baixa	akore akae boe maku .	falou que você não deu algo.		
+dev	dic_0074	dic	baixa	akore akae imaragodudo .	falou que você não me fez trabalhar.		
+dev	dic_0077	dic	baixa	akai boe maku .	você não dando algo.		
+dev	dic_0089	dic	baixa	akawo akeragu boe ji .	para você não pegar algo.		
+dev	dic_0100	dic	baixa	akore akie atumode .	falou que é você que irá embora.		
+dev	dic_0131	dic	baixa	amodukare boe maku .	você não dará algo.		
+dev	dic_0197	dic	baixa	awo boe maku .	para você dar algo.		
+dev	dic_0239	dic	baixa	aregodure tubega tabo .	chegou com sua ruindade.		
+dev	dic_0322	dic	baixa	cegai boe maku .	nós não dando algo.		
+dev	dic_0381	dic	baixa	cerade cegeragu boe ji .	eis que nós pegamos algo.		
+dev	dic_0457	dic	baixa	akore eie maragodudo .	falou que eles o fizeram trabalhar.		
+dev	dic_0488	dic	baixa	ki kodu kamo je kejewu kogodunure .	a carne de anta que está sobre o jirau começa a alterar-se.		
+dev	dic_0513	dic	baixa	emodukare boe maku .	eles não vão dar, ou eles não darão, algo.		
+dev	dic_0563	dic	baixa	kaiba imode kuiada jetudo ? .	onde vou pôr o milho?.		
+dev	dic_0715	dic	baixa	ure tuie jodo moto to .	inclinou seu rosto para o chão.		
+dev	dic_0719	dic	baixa	imana akore atuiagu iwai kae akiogowo ioga ji .	meu irmão mais velho disse que é para você ir a minha casa curar meu pai.		
+dev	dic_0743	dic	baixa	ikidadumode aroe ji .	eu vou socar arroz.		
+dev	dic_0766	dic	baixa	itaidure iwo imagu .	eu quero me entregar.		
+dev	dic_0857	dic	baixa	imedu kidurewunure imi .	eu sou um homem infeliz.		
+dev	dic_1036	dic	baixa	pagare boe maku .	nós não demos algo.		
+dev	dic_1061	dic	baixa	akore paie pageragu boe ji .	falou que nós pegamos algo.		
+dev	dic_1080	dic	baixa	parade boe maku .	eis que nós demos algo.		
+dev	dic_1120	dic	baixa	boepatore Pedro uture .	é para a roça que Pedro foi.		
+dev	dic_1132	dic	baixa	ire boe remo .	eu meti alguma coisa.		
+dev	dic_1177	dic	baixa	tagai boe maku .	vocês não dando algo.		
+dev	dic_1195	dic	baixa	akore taie tamagu .	falou que vocês se entregaram.		
+dev	dic_1222	dic	baixa	aidure tawo tamagu .	ele quer que vocês se entreguem.		
+dev	dic_1303	dic	baixa	ui boe maku .	ele dando algo.		
+dev	dic_1342	dic	baixa	umode tugeragu boe ji .	ele pegará algo.		
+dev	dic_1345	dic	baixa	umodukare boe maku .	ele não vai dar, ou ele não dará, algo.		
+test	AdugoBiri-1.4	AdugoBiri	baixa	Ukudawu remawure uwadodure , akore tado tarugadu , tagogududo itabo , taiagududo itabo , aragoduwo ikudawu apo , ikuie adugo apo , imori adugo apo .	O dono do couro (o que recebe o couro da onça) anuncia, diz: Fiquem preparados! Tenham dó de mim, tenham pena de mim! Para vocês cantarem com o meu tapete, com o meu colar de dente de onça pintada, com o meu pagamento, a onça pintada.		
+test	AdugoBiri-1.6	AdugoBiri	baixa	Itamagadure tagabo , kodire taragodumode ikudawu adugo joki inai .	Eu me preocupo com vocês. Por isso que vocês vão cantar para mim sobre o meu couro de onça pintada.		
+test	AdugoBiri-2.10-14	AdugoBiri	baixa	Ure uragodu akedure tu , ca , nono ere bapo maku maku pugeje .	Quando termina o canto eles entregam de novo o chocalho.		
+test	AdugoBiri-2.10-23	AdugoBiri	baixa	Ure oino rema , oinore care Boe ero akedure , Boe ero bokware pugeje .	Mas agora é assim, agora o costume dos Bororo já acabou. O costume Bororo já não existe mais.		
+test	AdugoBiri-2.10-32	AdugoBiri	baixa	Imagonure tu oino , paga tu je .	Eu estou falando só por falar.		
+test	AdugoBiri-2.10-45	AdugoBiri	baixa	Ire Cibae Tawadu kagado biegai, mare akedukare .	Eu ensinei para ele o Cibae Etawado mas ele não terminou. Ele não quis bem, ele não acabou.		
+test	AdugoBiri-2.7-2	AdugoBiri	baixa	Taburedo mato , pawo biri ta .	Venham, vamos tirar o couro dela.		
+test	Jussila-1	Jussila	baixa	Imagomode ia bakaru ji woe , awu imagomode jiwu bakaru pawodure kejewu boe ji , Jakoramogodogedo , Barurewu , Iroere .	Eu vou contar um mito aqui, de como nascemos dos espíritos Jakoromogodogedo, Barurewo e Irere.		
+test	boe_ero_01_01	boe_ero	baixa	Oinore Boe egore tore kugure ji , Boe erore tore kugure ji .	É desse jeito que os bororo falam com seus filhinhos, fazem com seus filhinhos.		
+test	boe_ero_01_07	boe_ero	baixa	Ica , icare makore , icare batarure .	Então ele já fala, conversa.		
+test	boe_ero_01_10-2	boe_ero	baixa	Boe egore kugu , oino , egore atukaba toro , oino , Boe egore adugo , oino .	"Os bororo dizem: ""Olha lá o curujão!"". Eles falam: ""Não vá lá"". Eles falam: ""Olha lá a onça""."		
+test	boe_ero_07_17	boe_ero	baixa	Boe egore ji , enogituware tu itonaregedurogu ji .	As pessoas falam com ele, aconselham assim o meu filhinho.		
+test	boe_ero_08_04	boe_ero	baixa	Akado Boe eroi pui duji .	Repare como os bororo fazem um ao outro.		
+test	criação-002	criação	baixa	Deu ure tuje , onaregedure ure tuje .	Só tinha Deus e o filho dele.		
+test	criação-004	criação	baixa	Deu ure meri joku to , ure ari joku to , ure kuieje doge eioku to .	Deus fez o brilho do sol, da lua, das estrelas		
+test	criação-012	criação	baixa	Aredu, imedu aidu rakaguragare Deu ji jamedu .	A mulher e o homem gostaram bastante de Deus tambem		
+test	dic_0004	dic	baixa	ia adugore ioga ure bito .	foi uma onça que meu pai matou.		
+test	dic_0009	dic	baixa	Aregodure tumugumodewu kae .	chegou ao lugar onde ia ficar.		
+test	dic_0038	dic	baixa	ai boe maku .	você dando algo.		
+test	dic_0057	dic	baixa	akore aie imaragodudo .	falou que você me fez trabalhar.		
+test	dic_0059	dic	baixa	akore aie akeragu boe ji .	falou que você pegou algo.		
+test	dic_0063	dic	baixa	ioruduware aiure boe maku .	eu sei que você está dando algo.		
+test	dic_0081	dic	baixa	akare boe maku .	você não deu algo.		
+test	dic_0086	dic	baixa	akawo boe maku .	para você não dar algo.		
+test	dic_0092	dic	baixa	ure akego ii .	ele me apressou.		
+test	dic_0102	dic	baixa	akire akago oino .	é você que está falando.		
+test	dic_0155	dic	baixa	imanare itao biri kudo .	meu irmão mais velho fez sangrar meu couro cabeludo.		
+test	dic_0178	dic	baixa	are boe maku .	você deu algo.		
+test	dic_0182	dic	baixa	ere taredo joru to .	eles pularam no fogo.		
+test	dic_0206	dic	baixa	nonogo ika awururewu .	urucuzeiro carregado de frutos.		
+test	dic_0252	dic	baixa	awagure biodo ii .	a cobra me ofendeu.		
+test	dic_0306	dic	baixa	ikudure pobo ce .	eu bebi água.		
+test	dic_0319	dic	baixa	akore cegae amaragodudo .	falou que nós não fizemos você trabalhar.		
+test	dic_0325	dic	baixa	cegai cegeragu boe ji .	nós não pegando algo.		
+test	dic_0336	dic	baixa	cege karo kodu .	nossa carne de peixe.		
+test	dic_0355	dic	baixa	akore ceie amaragodudo .	falou que nós te fizemos trabalhar.		
+test	dic_0385	dic	baixa	cere cegeragu boe ji .	nós pegamos algo.		
+test	dic_0403	dic	baixa	akore tudumoduie duji .	falou que iria embora.		
+test	dic_0444	dic	baixa	ei boe maku .	eles dando algo.		
+test	dic_0451	dic	baixa	eia tugeragu boe ji .	pudera que eles pegassem, se eles pudessem pegar algo.		
+test	dic_0452	dic	baixa	eiagu boe maku .	que é para eles darem algo.		
+test	dic_0463	dic	baixa	jorudure eiure boe maku .	ele viu que eles estavam dando algo.		
+test	dic_0474	dic	baixa	ekai tugeragu boe ji .	eles não pegando algo.		
+test	dic_0478	dic	baixa	ekare tugeragu boe ji .	eles não pegaram algo.		
+test	dic_0484	dic	baixa	aege jodo paiamedu keje .	inclina tua face sobre todos nós.		
+test	dic_0516	dic	baixa	emodukare tugeragu boe ji .	eles não pegarão algo.		
+test	dic_0522	dic	baixa	enure boe maku .	eles estão dando, ou estavam dando, algo.		
+test	dic_0527	dic	baixa	Erade boe maku .	eis que eles deram algo.		
+test	dic_0540	dic	baixa	jerigi reko ba to paerigice .	leva a lenha para a aldeia para nós para ser nossa lenha.		
+test	dic_0560	dic	baixa	ae to negedurogu ji .	cuida do menino.		
+test	dic_0566	dic	baixa	ewo boe maku .	para eles darem algo.		
+test	dic_0575	dic	baixa	poburewu kodure garai iwai kori .	o umbu voou por perto de minha casa.		
+test	dic_0611	dic	baixa	ire pobo jagajagado .	fiz a água ondular.		
+test	dic_0620	dic	baixa	are akogodudo aiaki .	você se fez doente por brincadeira.		
+test	dic_0628	dic	baixa	ikijoru panure Pao ce .	Deus é minha segurança.		
+test	dic_0654	dic	baixa	iiagu boe maku .	que é para eu dar algo.		
+test	dic_0658	dic	baixa	akore iie boe maku .	falou que eu dei algo.		
+test	dic_0668	dic	baixa	akore ikae boe maku .	falou que eu não dei algo.		
+test	dic_0691	dic	baixa	ikimadunure baiga tabo .	eu agradeço pelo arco.		
+test	dic_0722	dic	baixa	ere iogwarido ji .	eles o aclamaram.		
+test	dic_0773	dic	baixa	iworigidumode kuido apo akai .	ele vai cuidar da arara para você.		
+test	dic_0798	dic	baixa	inure tudureboe jemagu .	estou experimentando a fruta.		
+test	dic_0813	dic	baixa	ire iiwodo tagai woe .	eu me entreguei aqui por você.		
+test	dic_0819	dic	baixa	toriguru koiare ure itugo jomorido .	o pedregulho estragou a ponta da minha flecha.		
+test	dic_0860	dic	baixa	ure kigido ai .	ele te fez cócegas.		
+test	dic_0869	dic	baixa	ure karo kirimi .	ele virou o peixe.		
+test	dic_0880	dic	baixa	biaku koia ure ikojarido .	o frio me faz tossir.		
+test	dic_0896	dic	baixa	are acebado akuroro ce .	você sofreu fome e sede.		
+test	dic_0984	dic	baixa	okwa jerebarire apo .	elogiou-o, o exaltou.		
+test	dic_1015	dic	baixa	pao akore pai .	nosso pai nos falou.		
+test	dic_1027	dic	baixa	apagado bakowu kae .	atravesse para o outro lado.		
+test	dic_1028	dic	baixa	akore pagae boe maku .	falou que nós não demos algo.		
+test	dic_1029	dic	baixa	akore pagae amaragodudo .	falou que nós não fizemos você trabalhar.		
+test	dic_1032	dic	baixa	pagai boe maku .	nós não dando algo.		
+test	dic_1040	dic	baixa	pagawo boe maku .	para nós não darmos algo.		
+test	dic_1049	dic	baixa	pai pageragu boe ji .	nós pegando algo.		
+test	dic_1060	dic	baixa	akore paie pamagu .	falou que nós nos entregamos.		
+test	dic_1090	dic	baixa	pawo boe maku .	para nós darmos algo.		
+test	dic_1117	dic	baixa	ire tudureboe rawuje .	eu colhi frutas.		
+test	dic_1152	dic	baixa	imode irokodo ai .	eu insistirei contigo.		
+test	dic_1188	dic	baixa	tai tageragu boe ji .	vocês pegando algo.		
+test	dic_1211	dic	baixa	tarade tageragu boe ji .	eis que vocês pegaram algo.		
+test	dic_1218	dic	baixa	tawo boe maku .	para vocês darem algo.		
+test	dic_1221	dic	baixa	tawo tageragu boe ji .	para vocês pegarem algo.		
+test	dic_1278	dic	baixa	akore tuie boe maku .	falou que ele mesmo deu algo.		
+test	dic_1279	dic	baixa	akore tuie maragodudo .	falou que ele mesmo o fez trabalhar.		
+test	dic_1295	dic	baixa	aregodure tuwo maragodudo .	chegou para o fazer trabalhar.		
+test	dic_1323	dic	baixa	akore ukae boe maku .	falou que ele não deu algo.		
+test	dic_1327	dic	baixa	ukai boe maku .	ele não dando algo.		
+test	dic_1334	dic	baixa	ukare tugeragu boe ji .	ele não pega, ou não pegou, algo.		
+test	dic_1353	dic	baixa	urade boe maku .	eis que ele deu algo.		
+test	dic_1356	dic	baixa	ure boe maku .	ele deu algo.		
+test	dic_1361	dic	baixa	uwo boe maku .	para ele dar algo.		

@@ -43,5 +43,5 @@ Found a bug or want to share feedback? [Open an issue](https://github.com/renato
 
 - **Coordination:** Renato Rosa
 - **Bororo data:** *CorBo: Corpus da Língua Bororo* (`v0.11.0`, DOI [`10.5281/zenodo.12110451`](https://doi.org/10.5281/zenodo.12110451)) by Fabrício Ferraz Gerardi (`LanguageStructure`), **CC BY 4.0**.
-- **Assisted translation engine:** `tradutor_bororo` by Fabrício Ferraz Gerardi (`LanguageStructure`), commit `04d8e8b`; code under **GNU AGPL-3.0-or-later** ([LICENSE-tradutor-bororo.txt](LICENSE-tradutor-bororo.txt)) and CorBo-derived data under **CC BY 4.0**. It works offline by corpus retrieval, without a language model.
+- **Assisted translation engine:** `tradutor_bororo` by Fabrício Ferraz Gerardi (`LanguageStructure`), commit `04d8e8b`; code under **GNU AGPL-3.0-or-later** ([LICENSE-tradutor-bororo.txt](LICENSE-tradutor-bororo.txt) · source in [tradutor-bororo/](tradutor-bororo/)) and CorBo-derived data under **CC BY 4.0**. It works offline by corpus retrieval, without a language model.
 - **Software:** MIT License for the application; the assisted translation component is AGPL-3.0-or-later ([LICENSE](LICENSE) · [CREDITS.md](CREDITS.md)).

@@ -1,0 +1,27 @@
+{
+ "corpus_commit": "96bd2b47fd1e4abb10004e7581880afa86a87be9",
+ "seed": 13,
+ "gold_with_por": 2017,
+ "suspeitas": 36,
+ "candidatas": 1260,
+ "test": 200,
+ "dev": 100,
+ "heldout_mudancas": 0,
+ "test_groups": {
+  "dic": 78,
+  "AdugoBiri": 7,
+  "boe_ero": 6,
+  "num": 104,
+  "Jussila": 2,
+  "criação": 3
+ },
+ "memory": 17749,
+ "memory_from_tsv": {
+  "frase": 2177,
+  "unidade": 5612
+ },
+ "conllu_dropped_dup_or_leak": 1329,
+ "lexicon_forms": 8665,
+ "dictionary_entries": 4834,
+ "panel_links": 4483
+}

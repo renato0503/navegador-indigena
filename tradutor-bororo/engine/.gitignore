@@ -1,0 +1,11 @@
+# Dados derivados: refeitos por run_all.sh
+data/*
+!data/heldout_test.jsonl
+!data/heldout_dev.jsonl
+!data/version.json
+!data/heldout_mudancas.tsv
+!data/heldout_conferir.tsv
+out/
+__pycache__/
+# Chave da API: nunca no repositório
+.env
