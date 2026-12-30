@@ -49,7 +49,9 @@ O **Navegador Indígena** é um navegador desktop gratuito, de código aberto e 
 - **`bor.nipack`** — pacote independente do idioma Bororo para testar atualização offline via pendrive em **Configurações → Pacotes de idioma → Importar pacote (.nipack)**.
 - **`SHA256SUMS.txt`** — hashes SHA-256 para conferir a integridade dos arquivos baixados (`Get-FileHash .\NavegadorIndigena-0.2.0-win-x64.exe -Algorithm SHA256`).
 
-*(Pacotes oficiais para Linux `.AppImage`/`.deb` e macOS `.dmg` entram nas próximas releases.)*
+### Linux e macOS
+- **Linux (x64):** [AppImage](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-linux-x86_64.AppImage) · [.deb](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-linux-amd64.deb)
+- **macOS:** [Intel (x64) .dmg](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-mac-x64.dmg) · [Apple Silicon (arm64) .dmg](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-mac-arm64.dmg) · portáteis [.zip Intel](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-mac-x64.zip) e [.zip arm64](https://github.com/renato0503/navegador-indigena/releases/download/v0.2.0/NavegadorIndigena-0.2.0-mac-arm64.zip)
 
 ---
 
